@@ -66,8 +66,8 @@ neoForge {
 dependencies {
     // TCCLib 0.5.0：本模组唯一必需库。fusedcritical 由 tcclib jarJar 内嵌提供，
     // 本模组只在属性字符串里写 "fusedcritical:crit_chance"，不 import 它的类。
-    // 0.5.0 尚未发布：默认坐标用 curse.maven:tcc-lib-1853695:${tcclib_cf}（候选占位，禁止伪造）；
-    // 本地联调必须显式 -PtccLocalTcclibJar=<Mojmap jar>。
+    // 默认坐标用 curse.maven:tcc-lib-1853695:${tcclib_cf}（已发布的 TCCLib 0.5.0 文件）；
+    // 本地联调仍可显式 -PtccLocalTcclibJar=<Mojmap jar>。
     def tccLocalTcclibJar = project.findProperty('tccLocalTcclibJar') ?: project.findProperty('localTcclibJar')
     if (tccLocalTcclibJar != null) {
         def resolvedTcclibJar = project.file(tccLocalTcclibJar.toString())
