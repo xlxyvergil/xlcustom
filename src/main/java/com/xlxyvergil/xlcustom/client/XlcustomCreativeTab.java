@@ -23,7 +23,7 @@ import org.slf4j.Logger;
 import java.util.List;
 
 /**
- * 创造模式物品栏「XL的近战改装」。
+ * 创造模式物品栏「xl的通用改装」。
  *
  * <p>共 8 个宿主物品、12 个变体（10 近战卡 + riven_general + kikaku_ichijin）。</p>
  */
@@ -47,7 +47,16 @@ public final class XlcustomCreativeTab {
     }
 
     private static ItemStack iconStack() {
-        return new ItemStack(XlcustomItems.STEEL_SLASH.get());
+        Item host = XlcustomItems.STEEL_SLASH.get();
+        ItemStack icon = ItemVariantStacks.of(host, ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "gilded_steel_slash"));
+        if (!icon.isEmpty()) {
+            return icon;
+        }
+        icon = ItemVariantStacks.of(host, ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "steel_slash"));
+        if (!icon.isEmpty()) {
+            return icon;
+        }
+        return new ItemStack(LibContent.RIVEN_UNIDENTIFIED.get());
     }
 
     @SubscribeEvent
