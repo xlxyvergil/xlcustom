@@ -1,10 +1,10 @@
 # XL的通用改装（XLCustom）
 
-面向原版近战武器的改装件与裂罅内容模组，复用 TCCLib 的改装工作台、融合、商店与裂罅系统。此分支对应 Minecraft **1.20.1 / Forge 47.4.0 / Java 17**。不依赖 TACZ、TAA 或 TCC。
+面向通用武器改装件的扩展内容模组，复用 TCCLib 的改装工作台、融合、商店与裂罅系统；当前卡牌主要面向原版近战武器，后续会持续增加更多通用改装件。此分支对应 Minecraft **1.20.1 / Forge 47.4.0 / Java 17**。
 
 ## 本地构建
 
-需要同版本 TCCLib 0.5.0 候选库。发布坐标更新前，用 TCCLib 的 `devJar` 产物编译；不要将重混淆后的生产 JAR 传给构建参数。
+需要 TCCLib 0.5.0。默认从 CurseForge 的已发布文件解析依赖；本地联调时可用 TCCLib 的 `devJar` 产物覆盖，不要将重混淆后的生产 JAR 传给构建参数。
 
 ```powershell
 .\gradlew.bat build "-PtccLocalTcclibJar=D:\Mods Engineering\TCCLib\TCCLib 1.20.1\tcclib\build\devlibs\tcclib-0.5.0-1.20.1.jar"

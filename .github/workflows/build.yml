@@ -1,0 +1,217 @@
+name: Build & Release
+
+# 推送 v* 标签会构建并发布；手动触发只构建。标签格式：v<mod_version>-<minecraft_version>。
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xlcustom-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      jar_base: ${{ steps.jar.outputs.jar_base }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve module metadata
+        id: ver
+        run: |
+          set -euo pipefail
+          mod_id=$(grep -E '^mod_id=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          mod_version=$(grep -E '^mod_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          mc_version=$(grep -E '^minecraft_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          echo "jar_expected=${mod_id}-${mod_version}-${mc_version}.jar" >> "$GITHUB_OUTPUT"
+          echo "resolved ${mod_id}-${mod_version}-${mc_version}.jar"
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon
+
+      - name: Collect mod jars
+        id: jar
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist
+          find build/libs -maxdepth 1 -name '*.jar' \
+            ! -name '*-sources.jar' ! -name '*-javadoc.jar' \
+            ! -name '*-core.jar' ! -name '*-dev.jar' \
+            -exec cp {} dist/ \;
+          count=$(ls -1 dist/*.jar 2>/dev/null | wc -l || true)
+          if [ "$count" -ne 1 ]; then
+            echo "::error::expected exactly one mod jar in build/libs, found ${count}"
+            ls -l dist || true
+            exit 1
+          fi
+          jar_name=$(basename "$(ls -1 dist/*.jar)")
+          expected='${{ steps.ver.outputs.jar_expected }}'
+          if [ "$jar_name" != "$expected" ]; then
+            echo "::error::built jar ${jar_name} does not match ${expected}"
+            exit 1
+          fi
+          echo "jar_base=${jar_name%.jar}" >> "$GITHUB_OUTPUT"
+          sha256sum dist/*.jar
+          ls -l dist
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.jar.outputs.jar_base }}
+          path: dist/*.jar
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Download mod jar
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.jar_base }}
+          path: dist
+
+      - name: Verify tag matches gradle.properties
+        id: meta
+        run: |
+          set -euo pipefail
+          mod_version=$(grep -E '^mod_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          mc_version=$(grep -E '^minecraft_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          tag="${GITHUB_REF_NAME}"
+          expected="v${mod_version}-${mc_version}"
+          if [ "$tag" != "$expected" ]; then
+            echo "::error::tag $tag does not match gradle.properties (expected $expected)"
+            exit 1
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "title=XLCustom ${tag}" >> "$GITHUB_OUTPUT"
+          sha256sum dist/*.jar
+
+      - name: Build release notes from CHANGELOG.md
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          mod_version=$(grep -E '^mod_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          : > release-notes.md
+          for key in "$tag" "${tag#v}" "$mod_version"; do
+            [ -z "$key" ] && continue
+            awk -v key="$key" '
+              { sub(/\r$/, "") }
+              /^##[[:space:]]/ {
+                if (found) exit
+                h = $0
+                sub(/^##[[:space:]]+/, "", h)
+                sub(/[[:space:]]+$/, "", h)
+                if (h == key) { found = 1; next }
+              }
+              found { print }
+            ' CHANGELOG.md > /tmp/section.md
+            if [ -n "$(tr -d '[:space:]' < /tmp/section.md)" ]; then
+              cp /tmp/section.md release-notes.md
+              echo "release notes from CHANGELOG.md section: $key"
+              break
+            fi
+          done
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${tag} / ${mod_version}"
+            exit 1
+          fi
+          cat release-notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          TITLE: ${{ steps.meta.outputs.title }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes-file release-notes.md
+            gh release upload "$TAG" dist/*.jar --clobber
+            exit 0
+          fi
+          gh release create "$TAG" dist/*.jar --title "$TITLE" --notes-file release-notes.md
+
+      - name: Upload to CurseForge
+        id: curseforge
+        env:
+          # 仓库原有密钥名少了前缀 C（URSEFORGE_TOKEN）；兼容两种名称，正确名称优先。
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN || secrets.URSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          RELEASE_TYPE: ${{ vars.RELEASE_TYPE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CURSEFORGE_TOKEN:-}" ] || [ -z "${CURSEFORGE_PROJECT_ID:-}" ]; then
+            echo "::error::CURSEFORGE_TOKEN / CURSEFORGE_PROJECT_ID not configured"
+            exit 1
+          fi
+          mc=$(grep -E '^minecraft_version=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '[:space:]')
+          if grep -qE '^neo_version=' gradle.properties; then loader_name='NeoForge'; else loader_name='Forge'; fi
+          release_type="${RELEASE_TYPE:-release}"
+          jar=$(ls -1 dist/*.jar 2>/dev/null | head -n1 || true)
+          if [ -z "$jar" ]; then echo '::error::no jar found in dist'; exit 1; fi
+          name=$(basename "$jar")
+          changelog=$(cat release-notes.md)
+          versions=$(curl -fsS -H "X-Api-Token: ${CURSEFORGE_TOKEN}" 'https://minecraft.curseforge.com/api/game/versions')
+          mc_id=$(echo "$versions" | jq -r --arg n "$mc" '[.[] | select(.name == $n)][0].id // empty')
+          loader_id=$(echo "$versions" | jq -r --arg n "$loader_name" '[.[] | select(.name == $n)][0].id // empty')
+          client_id=$(echo "$versions" | jq -r '[.[] | select(.name == "Client")][0].id // empty')
+          server_id=$(echo "$versions" | jq -r '[.[] | select(.name == "Server")][0].id // empty')
+          if [ -z "$mc_id" ] || [ -z "$loader_id" ] || [ -z "$client_id" ] || [ -z "$server_id" ]; then
+            echo "::error::could not resolve CurseForge game version ids for ${mc} / ${loader_name} / environment"
+            exit 1
+          fi
+          relations='[{"slug": "tcc-lib", "type": "requiredDependency"}]'
+          meta=$(jq -n --arg cl "$changelog" --arg name "$name" --arg rt "$release_type" \
+            --argjson rel "$relations" \
+            --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson cid "$client_id" --argjson sid "$server_id" \
+            '{changelog:$cl, changelogType:"markdown", displayName:$name, gameVersions:[$mid,$lid,$cid,$sid], releaseType:$rt, isMarkedForManualRelease:false, relations:{projects:$rel}}')
+          meta_file=$(mktemp)
+          printf '%s' "$meta" > "$meta_file"
+          upload() {
+            curl -sS -o /tmp/cf.json -w '%{http_code}' -X POST "$1" \
+              -H "X-Api-Token: ${CURSEFORGE_TOKEN}" \
+              -F "metadata=<${meta_file}" \
+              -F "file=@${jar}"
+          }
+          http=$(upload "https://minecraft.curseforge.com/api/projects/${CURSEFORGE_PROJECT_ID}/upload-file")
+          if [ "$http" = "404" ]; then
+            echo "::notice::upload-file endpoint not found, retrying legacy uploadFile endpoint"
+            http=$(upload "https://minecraft.curseforge.com/api/projects/${CURSEFORGE_PROJECT_ID}/uploadFile")
+          fi
+          if [ "$http" != "200" ]; then
+            echo "::error::CurseForge upload failed (HTTP $http): $(cat /tmp/cf.json)"
+            exit 1
+          fi
+          echo "CurseForge file uploaded: $(jq -r '.id // "unknown"' /tmp/cf.json 2>/dev/null || cat /tmp/cf.json)"
