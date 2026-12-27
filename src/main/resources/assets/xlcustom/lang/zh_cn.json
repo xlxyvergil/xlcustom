@@ -1,6 +1,6 @@
 {
   "tooltip.xlcustom.card_data_invalid": "属性数据无效；此卡牌的属性加成已停用。",
-  "itemGroup.xlcustom.tab": "xl的战斗改装（近战）",
+  "itemGroup.xlcustom.tab": "xl的通用改装",
   "item.xlcustom.condition_overload": "§6异况超量",
   "item.xlcustom.condition_overload.effect": "近战时，目标每负面效果种数%1$s%%伤害（乘算）",
   "item.xlcustom.dismemberment": "§9肢解",
