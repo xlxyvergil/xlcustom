@@ -1,0 +1,38 @@
+# 1.21.1（NeoForge 21.1.x）必须显式声明 modLoader / loaderVersion；license 必填。
+# 花括号占位符由 build.gradle 的 processResources 在构建时展开（值来自 gradle.properties）。
+modLoader="javafml"
+loaderVersion="[1,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description="${mod_description}"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+versionRange="${neo_version_range}"
+mandatory=true
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+versionRange="${minecraft_version_range}"
+mandatory=true
+
+# tcclib 0.5.0：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
+[[dependencies.${mod_id}]]
+modId="tcclib"
+type="required"
+versionRange="[0.5.0,0.6.0)"
+ordering="AFTER"
+side="BOTH"
+
+# Fused Critical Core（modId: fusedcritical）：由 tcclib 0.5.0 jarJar 内嵌提供，这里声明版本范围。
+[[dependencies.${mod_id}]]
+modId="fusedcritical"
+type="required"
+versionRange="[1.0.3,2.0.0)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,122 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.144'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// 产物名带 MC 版本：xlcustom-0.1.0-1.21.1.jar。
+tasks.named('jar', Jar) {
+    archiveVersion = "${mod_version}-${minecraft_version}"
+}
+
+repositories {
+    mavenCentral()
+    // 本机 maven.neoforged.net 被 DNS 污染，BMCLAPI 镜像必须声明在官方仓库之前。
+    maven {
+        name = 'BMCLAPI-NeoForged'
+        url = 'https://bmclapi2.bangbang93.com/maven/'
+    }
+    maven {
+        name = 'NeoForged'
+        url = 'https://maven.neoforged.net/releases'
+    }
+    // CurseForge：TCCLib 的 curse.maven 坐标（projectId 1853695）。
+    exclusiveContent {
+        forRepository {
+            maven { name = 'CurseForge'; url = 'https://cursemaven.com' }
+        }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run-client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run-server')
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            gameDirectory = project.file('run-data')
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // TCCLib 0.5.0：本模组唯一必需库。fusedcritical 由 tcclib jarJar 内嵌提供，
+    // 本模组只在属性字符串里写 "fusedcritical:crit_chance"，不 import 它的类。
+    // 0.5.0 尚未发布：默认坐标用 curse.maven:tcc-lib-1853695:${tcclib_cf}（候选占位，禁止伪造）；
+    // 本地联调必须显式 -PtccLocalTcclibJar=<Mojmap jar>。
+    def tccLocalTcclibJar = project.findProperty('tccLocalTcclibJar') ?: project.findProperty('localTcclibJar')
+    if (tccLocalTcclibJar != null) {
+        def resolvedTcclibJar = project.file(tccLocalTcclibJar.toString())
+        if (!resolvedTcclibJar.isFile()) {
+            throw new GradleException("TCCLib Mojmap jar not found: ${resolvedTcclibJar}")
+        }
+        implementation files(resolvedTcclibJar)
+    } else {
+        implementation "curse.maven:tcc-lib-1853695:${tcclib_cf}"
+    }
+}
+
+// runData 输出挂进资源源集，随 jar 打包（勿手动改 generated 文件）。
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand replaceProperties
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"    : mod_id,
+                "Specification-Vendor"   : mod_authors,
+                "Specification-Version"  : "1",
+                "Implementation-Title"   : project.name,
+                "Implementation-Version" : project.jar.archiveVersion,
+                "Implementation-Vendor"  : mod_authors,
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '400'])
+}

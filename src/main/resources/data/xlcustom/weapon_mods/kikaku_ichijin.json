@@ -1,0 +1,14 @@
+{
+  "series": "kikaku_ichijin",
+  "translationKey": "item.xlcustom.kikaku_ichijin",
+  "rarity": "tcclib:rift_legacy",
+  "icon": "xlcustom:item/kikaku_ichijin",
+  "modelPredicateValue": 1,
+  "slotGroups": ["tcclib:special"],
+  "maxLevel": 0,
+  "tcclib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 14,
+    "capacityPerLevel": 0
+  }
+}

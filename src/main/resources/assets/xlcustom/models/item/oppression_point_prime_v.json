@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "xlcustom:item/oppression_point_prime",
+    "layer1": "xlcustom:item/border_epic"
+  }
+}

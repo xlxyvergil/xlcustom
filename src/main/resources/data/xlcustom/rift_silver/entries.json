@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "item": "xlcustom:condition_overload",
+      "variant": "xlcustom:condition_overload",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:oppression_point",
+      "variant": "xlcustom:oppression_point_prime",
+      "weight": 198
+    },
+    {
+      "item": "xlcustom:sword_wind",
+      "variant": "xlcustom:sword_wind_prime",
+      "weight": 198
+    },
+    {
+      "item": "xlcustom:sacrifice_oppression",
+      "variant": "xlcustom:sacrifice_oppression",
+      "weight": 198
+    },
+    {
+      "item": "xlcustom:steel_slash",
+      "variant": "xlcustom:sacrifice_steel",
+      "weight": 198
+    },
+    {
+      "item": "xlcustom:steel_slash",
+      "variant": "xlcustom:gilded_steel_slash",
+      "weight": 110
+    }
+  ]
+}

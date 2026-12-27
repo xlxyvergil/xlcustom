@@ -1,0 +1,26 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "xlcustom:item/invalid_variant"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "xlcustom:weapon_mod_variant": 1
+      },
+      "model": "xlcustom:item/steel_slash_v"
+    },
+    {
+      "predicate": {
+        "xlcustom:weapon_mod_variant": 2
+      },
+      "model": "xlcustom:item/sacrifice_steel_v"
+    },
+    {
+      "predicate": {
+        "xlcustom:weapon_mod_variant": 3
+      },
+      "model": "xlcustom:item/gilded_steel_slash_v"
+    }
+  ]
+}
