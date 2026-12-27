@@ -166,8 +166,7 @@ jobs:
       - name: Upload to CurseForge
         id: curseforge
         env:
-          # 仓库原有密钥名少了前缀 C（URSEFORGE_TOKEN）；兼容两种名称，正确名称优先。
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN || secrets.URSEFORGE_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
           RELEASE_TYPE: ${{ vars.RELEASE_TYPE }}
         run: |
