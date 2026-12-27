@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "xlcustom:condition_overload",
+    "xlcustom:dismemberment",
+    "xlcustom:oppression_point",
+    "xlcustom:sacrifice_oppression",
+    "xlcustom:steel_slash",
+    "xlcustom:sword_wind",
+    "xlcustom:kikaku_ichijin",
+    "xlcustom:riven",
+    "tcclib:riven"
+  ]
+}

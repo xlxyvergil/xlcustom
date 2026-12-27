@@ -1,0 +1,7 @@
+{
+  "type": "tcclib:shop_entry",
+  "item": "xlcustom:steel_slash",
+  "variant": "xlcustom:steel_slash",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

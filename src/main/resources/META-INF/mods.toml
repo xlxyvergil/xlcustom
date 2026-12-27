@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+description="${mod_description}"
+
+[[dependencies.${mod_id}]]
+modId="forge"
+versionRange="${forge_version_range}"
+mandatory=true
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+versionRange="${minecraft_version_range}"
+mandatory=true
+
+# tcclib 0.5.0：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
+[[dependencies.${mod_id}]]
+modId="tcclib"
+versionRange="[0.5.0,0.6.0)"
+mandatory=true
+ordering="AFTER"
+side="BOTH"

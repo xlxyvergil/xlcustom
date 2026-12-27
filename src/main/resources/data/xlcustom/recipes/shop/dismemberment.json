@@ -1,0 +1,7 @@
+{
+  "type": "tcclib:shop_entry",
+  "item": "xlcustom:dismemberment",
+  "variant": "xlcustom:dismemberment",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

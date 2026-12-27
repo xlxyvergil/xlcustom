@@ -1,0 +1,97 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+}
+
+version = mod_version
+group = mod_group_id
+archivesBaseName = mod_id
+
+// 产物名带 MC 版本：xlcustom-0.1.0-1.20.1.jar。
+tasks.named('jar', Jar) {
+    archiveVersion = "${mod_version}-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+    runs {
+        client {
+            workingDirectory project.file('run-client')
+        }
+        server {
+            workingDirectory project.file('run-server')
+        }
+        gameTestServer {
+            workingDirectory project.file('run-gametest')
+        }
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    // CurseForge：TCCLib 的 curse.maven 坐标（projectId 1853695）来自 TCC 同源。
+    maven {
+        name = 'CurseMaven'
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // TCCLib 0.5.0：本模组唯一必需库（提供改装引擎、裂罅引擎、槽组、商店/工作台）。
+    // fusedcritical 由 tcclib jarJar 内嵌提供，本模组只在属性字符串里写 "fusedcritical:crit_chance"，
+    // 从不 import 它的类，故不声明编译依赖。
+    // 0.5.0 尚未发布：默认坐标用 curse.maven:tcc-lib-1853695:${tcclib_cf}（tcclib_cf 为候选占位，
+    // 与 TCC 同源、禁止伪造）；本地联调必须显式 -PtccLocalTcclibJar=<official 映射 dev jar>。
+    def tccLocalTcclibJar = project.findProperty('tccLocalTcclibJar') ?: project.findProperty('localTcclibJar')
+    if (tccLocalTcclibJar != null) {
+        def resolvedTcclibJar = project.file(tccLocalTcclibJar.toString())
+        if (!resolvedTcclibJar.isFile()) {
+            throw new GradleException("TCCLib official-mapped dev jar not found: ${resolvedTcclibJar}")
+        }
+        implementation files(resolvedTcclibJar)
+    } else {
+        implementation fg.deobf("curse.maven:tcc-lib-1853695:${tcclib_cf}")
+    }
+}
+
+// 源码/注释含中文，统一 UTF-8。
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def replaceProperties = [
+    minecraft_version: minecraft_version, forge_version: forge_version,
+    minecraft_version_range: minecraft_version_range,
+    forge_version_range: forge_version_range,
+    loader_version_range: loader_version_range,
+    mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
+    mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description,
+]
+
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.properties(replaceProperties)
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties }
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title": mod_id,
+            "Implementation-Version": project.version,
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

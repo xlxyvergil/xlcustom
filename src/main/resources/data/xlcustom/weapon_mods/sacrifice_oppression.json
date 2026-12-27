@@ -1,0 +1,31 @@
+{
+  "series": "sacrifice_oppression",
+  "translationKey": "item.xlcustom.sacrifice_oppression",
+  "rarity": "minecraft:epic",
+  "icon": "xlcustom:item/sacrifice_oppression",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "tcclib:normal"
+  ],
+  "maxLevel": 10,
+  "tcclib_modding": {
+    "polarity": "umbra",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "tcclib_attribute_modifiers": [
+    {
+      "id": "xlcustom:sacrifice_oppression/melee_damage",
+      "key": "melee_damage",
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "add_multiplied_base",
+      "base": 0.1,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "white",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}
