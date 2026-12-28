@@ -7,10 +7,10 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 /**
  * 本 mod 的 COMMON 配置（文件名 {@code xlcustom-common.toml}）。
  *
- * <p>只包含 7 个近战动态参数键，默认值与 TCC 迁移前一致。
+ * <p>只包含 7 个近战动态参数键，默认值与 XLCC 迁移前一致。
  * sacrifice 套装的基础属性值（sacrifice_oppression.meleeDamage / sacrifice_steel.critChance）
- * 已迁进各自 JSON 的 {@code tcclib_attribute_modifiers}，这里只保留 {@code sacrifice_set.setBonus}
- * 这一个套装运行时缩放参数。融合/裂罅经济不复制（走 TCCLib DEFAULTS）。</p>
+ * 已迁进各自 JSON 的 {@code xlvlib_attribute_modifiers}，这里只保留 {@code sacrifice_set.setBonus}
+ * 这一个套装运行时缩放参数。融合/裂罅经济不复制（走 XLVLib DEFAULTS）。</p>
  */
 public final class XlcustomConfig {
 

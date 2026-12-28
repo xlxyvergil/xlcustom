@@ -1,9 +1,9 @@
 package com.xlxyvergil.xlcustom.client;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.tcclib.registry.LibContent;
-import com.xlxyvergil.tcclib.riven.RivenData;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantStacks;
+import com.xlxyvergil.xlvlib.registry.LibContent;
+import com.xlxyvergil.xlvlib.riven.RivenData;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantStacks;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.core.registries.Registries;

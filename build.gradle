@@ -38,7 +38,7 @@ minecraft {
 
 repositories {
     mavenCentral()
-    // CurseForge：TCCLib 的 curse.maven 坐标（projectId 1853695）来自 TCC 同源。
+    // CurseForge：XLVLib 的 curse.maven 坐标（projectId 1853695）来自 XLCC 同源。
     maven {
         name = 'CurseMaven'
         url = 'https://www.cursemaven.com'
@@ -49,20 +49,20 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    // TCCLib 0.5.0：本模组唯一必需库（提供改装引擎、裂罅引擎、槽组、商店/工作台）。
-    // fusedcritical 由 tcclib jarJar 内嵌提供，本模组只在属性字符串里写 "fusedcritical:crit_chance"，
+    // XLVLib 0.5.0：本模组唯一必需库（提供改装引擎、裂罅引擎、槽组、商店/工作台）。
+    // fusedcritical 由 xlvlib jarJar 内嵌提供，本模组只在属性字符串里写 "fusedcritical:crit_chance"，
     // 从不 import 它的类，故不声明编译依赖。
-    // 默认坐标用 curse.maven:tcc-lib-1853695:${tcclib_cf}（已发布的 TCCLib 0.5.0 文件）；
-    // 本地联调仍可显式 -PtccLocalTcclibJar=<official 映射 dev jar>。
-    def tccLocalTcclibJar = project.findProperty('tccLocalTcclibJar') ?: project.findProperty('localTcclibJar')
-    if (tccLocalTcclibJar != null) {
-        def resolvedTcclibJar = project.file(tccLocalTcclibJar.toString())
-        if (!resolvedTcclibJar.isFile()) {
-            throw new GradleException("TCCLib official-mapped dev jar not found: ${resolvedTcclibJar}")
+    // 默认坐标用 curse.maven:tcc-lib-1853695:${xlvlib_cf}（已发布的 XLVLib 0.5.0 文件）；
+    // 本地联调仍可显式 -PxlccLocalXlvlibJar=<official 映射 dev jar>。
+    def xlccLocalXlvlibJar = project.findProperty('xlccLocalXlvlibJar') ?: project.findProperty('localXlvlibJar')
+    if (xlccLocalXlvlibJar != null) {
+        def resolvedXlvlibJar = project.file(xlccLocalXlvlibJar.toString())
+        if (!resolvedXlvlibJar.isFile()) {
+            throw new GradleException("XLVLib official-mapped dev jar not found: ${resolvedXlvlibJar}")
         }
-        implementation files(resolvedTcclibJar)
+        implementation files(resolvedXlvlibJar)
     } else {
-        implementation fg.deobf("curse.maven:tcc-lib-1853695:${tcclib_cf}")
+        implementation fg.deobf("curse.maven:tcc-lib-1853695:${xlvlib_cf}")
     }
 }
 

@@ -1,7 +1,7 @@
 package com.xlxyvergil.xlcustom.modding;
 
-import com.xlxyvergil.tcclib.modding.ModdingPolarity;
-import com.xlxyvergil.tcclib.util.ItemNbtHelper;
+import com.xlxyvergil.xlvlib.modding.ModdingPolarity;
+import com.xlxyvergil.xlvlib.util.ItemNbtHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.RandomSource;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nullable;
 
 /**
- * xlcustom 裂罅卡牌的实例极性覆盖（独立于武器槽位状态与 TCCLib 通用词条数据）。
+ * xlcustom 裂罅卡牌的实例极性覆盖（独立于武器槽位状态与 XLVLib 通用词条数据）。
  *
  * <p>每次成功循环都会从其余常规极性（Madurai/Vazarin/Naramon/Zenurik/Unairu，永不含 Umbra）
  * 中等概率选一个写入本卡根标签 {@value #TAG_KEY}。</p>

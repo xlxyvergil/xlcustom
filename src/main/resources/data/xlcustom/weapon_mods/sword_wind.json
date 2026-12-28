@@ -4,14 +4,14 @@
   "rarity": "minecraft:common",
   "icon": "xlcustom:item/sword_wind",
   "modelPredicateValue": 1,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 3,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 4,
     "capacityPerLevel": 1
   },
-  "tcclib_attribute_modifiers": [
+  "xlvlib_attribute_modifiers": [
     {
       "id": "xlcustom:sword_wind/entity_interaction_range",
       "key": "entity_interaction_range",

@@ -4,14 +4,14 @@
   "rarity": "minecraft:epic",
   "icon": "xlcustom:item/gilded_steel_slash",
   "modelPredicateValue": 3,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 10,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 2,
     "capacityPerLevel": 1
   },
-  "tcclib_attribute_modifiers": [
+  "xlvlib_attribute_modifiers": [
     {
       "id": "xlcustom:gilded_steel_slash/base_crit_chance",
       "key": "base_crit_chance",

@@ -1,6 +1,6 @@
 package com.xlxyvergil.xlcustom.registries;
 
-import com.xlxyvergil.tcclib.registry.LibRarities;
+import com.xlxyvergil.xlvlib.registry.LibRarities;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.card.XlcustomDataCardItem;
 import com.xlxyvergil.xlcustom.items.ConditionOverload;
@@ -21,7 +21,7 @@ import java.util.function.Supplier;
  * xlcustom 物品注册表：8 个宿主物品（近战改装 + 裂罅宿主）。
  *
  * <p>物品 id 使用「基础变体」的 id，lang 键与贴图保持同名。
- * 每个宿主只保留一个注册项，组内其它变体靠 NBT {@code tcc_variant} 区分。</p>
+ * 每个宿主只保留一个注册项，组内其它变体靠 NBT {@code xlcc_variant} 区分。</p>
  */
 public final class XlcustomItems {
 
@@ -51,7 +51,7 @@ public final class XlcustomItems {
     public static final RegistryObject<Item> SWORD_WIND = register("sword_wind", () -> new XlcustomDataCardItem(props(), "sword_wind", "sword_wind_prime"));
     public static final RegistryObject<Item> KIKAKU_ICHIJIN = register("kikaku_ichijin", () -> new KikakuIchijin(props()));
 
-    /** 已揭示的裂罅宿主（xlcustom:riven，继承 TCCLib 通用 RivenItem；只发 xlcustom:riven_general 一个变体）。 */
+    /** 已揭示的裂罅宿主（xlcustom:riven，继承 XLVLib 通用 RivenItem；只发 xlcustom:riven_general 一个变体）。 */
     public static final RegistryObject<Item> RIVEN = register("riven",
             () -> new XlcustomRivenItem(new Item.Properties().stacksTo(1).rarity(LibRarities.RIFT)));
 

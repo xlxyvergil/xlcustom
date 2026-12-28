@@ -191,7 +191,7 @@ jobs:
             echo "::error::could not resolve CurseForge game version ids for ${mc} / ${loader_name} / environment"
             exit 1
           fi
-          relations='[{"slug": "tcc-lib", "type": "requiredDependency"}]'
+          relations='[{"slug": "xlvlib", "type": "requiredDependency"}]'
           meta=$(jq -n --arg cl "$changelog" --arg name "$name" --arg rt "$release_type" \
             --argjson rel "$relations" \
             --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson cid "$client_id" --argjson sid "$server_id" \

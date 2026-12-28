@@ -1,11 +1,11 @@
 package com.xlxyvergil.xlcustom.card;
 
-import com.xlxyvergil.tcclib.fusion.FusionData;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.tcclib.weapon.api.ModifierContext;
-import com.xlxyvergil.tcclib.weapon.api.ModifierSink;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModItem;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModProfile;
+import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * 泛型数据卡：零卡名、零 key、零数值、零颜色、零格式、零 note。
- * display / hidden / 顺序全部来自 {@code tcclib_attribute_modifiers} JSON。
+ * display / hidden / 顺序全部来自 {@code xlvlib_attribute_modifiers} JSON。
  */
 public class XlcustomDataCardItem extends WeaponModItem {
 

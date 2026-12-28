@@ -1,6 +1,6 @@
 package com.xlxyvergil.xlcustom.items.mods;
 
-import com.xlxyvergil.tcclib.weapon.api.WeaponRestriction;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponRestriction;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -50,7 +50,7 @@ public final class WeaponModRestrictions {
         return restriction == null ? WeaponRestriction.any() : restriction;
     }
 
-    /** 查登记表：仅登记过的变体返回非 null（供 TCCLib 规则解析器认领自己的变体）。 */
+    /** 查登记表：仅登记过的变体返回非 null（供 XLVLib 规则解析器认领自己的变体）。 */
     @Nullable
     public static WeaponRestriction find(@Nullable String variantId) {
         return variantId == null ? null : RESTRICTIONS.get(variantId);

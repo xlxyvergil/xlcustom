@@ -5,12 +5,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.tcclib.attribute.StaticAttributeModifiers;
-import com.xlxyvergil.tcclib.fusion.FusionData;
-import com.xlxyvergil.tcclib.util.AttributeHelper;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDatapackSource;
-import com.xlxyvergil.tcclib.weapon.api.ModifierSink;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModTooltips;
+import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
+import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.util.AttributeHelper;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModTooltips;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -27,14 +27,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 通用静态修饰符入口：{@link #emit} 直接委托 TCCLib；
- * {@link #appendLines}/{@link #appendStaticLines} 用同一条 TCCLib {@code Result} 渲染 tooltip。
+ * 通用静态修饰符入口：{@link #emit} 直接委托 XLVLib；
+ * {@link #appendLines}/{@link #appendStaticLines} 用同一条 XLVLib {@code Result} 渲染 tooltip。
  *
  * <p>{@code xlcustom_static_hints} 非法时整卡 fail-closed：emit 返回 0，tooltip 只出红字。</p>
  */
 public final class XlcustomStaticModifiers {
 
-    /** xlcustom 侧可选顶层灰色提示字段，不进 TCCLib 公共 schema。 */
+    /** xlcustom 侧可选顶层灰色提示字段，不进 XLVLib 公共 schema。 */
     public static final String HINTS_FIELD = "xlcustom_static_hints";
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -52,7 +52,7 @@ public final class XlcustomStaticModifiers {
 
     private XlcustomStaticModifiers() { }
 
-    /** 对迁移变体调用 TCCLib.require，并委托 TCCLib.emit；返回实际输出条数。hints 非法时整卡 fail-closed，返回 0。 */
+    /** 对迁移变体调用 XLVLib.require，并委托 XLVLib.emit；返回实际输出条数。hints 非法时整卡 fail-closed，返回 0。 */
     public static int emit(ResourceLocation variantId, FusionData fusion, ModifierSink sink) {
         if (!resolveHints(variantId).valid()) {
             return 0;

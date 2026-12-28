@@ -1,10 +1,10 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.modding.ModdingMetadata;
-import com.xlxyvergil.tcclib.modding.ModdingMetadataResolver;
-import com.xlxyvergil.tcclib.modding.ModdingPolarity;
-import com.xlxyvergil.tcclib.riven.RivenItem;
-import com.xlxyvergil.tcclib.weapon.api.WeaponRestriction;
+import com.xlxyvergil.xlvlib.modding.ModdingMetadata;
+import com.xlxyvergil.xlvlib.modding.ModdingMetadataResolver;
+import com.xlxyvergil.xlvlib.modding.ModdingPolarity;
+import com.xlxyvergil.xlvlib.riven.RivenItem;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponRestriction;
 import com.xlxyvergil.xlcustom.items.mods.WeaponModRestrictions;
 import com.xlxyvergil.xlcustom.modding.XlcustomRivenPolarityNbt;
 import net.minecraft.util.RandomSource;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * xlcustom 自己的裂罅宿主物品 {@code xlcustom:riven}（只发 {@code xlcustom:riven_general} 一个变体）。
  *
- * <p>揭示 / 重 roll / 锁定 / 权重 / 词条生成 / 属性输出等全部引擎实现已在 TCCLib 的
+ * <p>揭示 / 重 roll / 锁定 / 权重 / 词条生成 / 属性输出等全部引擎实现已在 XLVLib 的
  * {@link RivenItem}（本类直接继承）；武器类型准入由 xlcustom 在入口经 {@code WeaponModRules}
  * 注册的静态表提供（riven_general 归近战限定）。</p>
  *
