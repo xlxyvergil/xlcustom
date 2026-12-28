@@ -4,9 +4,9 @@
   "rarity": "minecraft:rare",
   "icon": "xlcustom:item/condition_overload",
   "modelPredicateValue": 1,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 5,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 10,
     "capacityPerLevel": 1

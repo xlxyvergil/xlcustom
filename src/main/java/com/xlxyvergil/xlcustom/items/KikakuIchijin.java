@@ -1,9 +1,9 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.compat.maid.MaidCompat;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.tcclib.weapon.api.OwnerHurtContext;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.compat.maid.MaidCompat;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
+import com.xlxyvergil.xlvlib.weapon.api.OwnerHurtContext;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

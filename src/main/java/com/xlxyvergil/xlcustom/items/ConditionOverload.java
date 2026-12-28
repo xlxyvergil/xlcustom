@@ -1,12 +1,12 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.fusion.FusionData;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.tcclib.weapon.api.ModifierContext;
-import com.xlxyvergil.tcclib.weapon.api.ModifierSink;
-import com.xlxyvergil.tcclib.weapon.api.OwnerHurtContext;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModItem;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModProfile;
+import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
+import com.xlxyvergil.xlvlib.weapon.api.OwnerHurtContext;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

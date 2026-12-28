@@ -4,14 +4,14 @@
   "rarity": "minecraft:epic",
   "icon": "xlcustom:item/oppression_point_prime",
   "modelPredicateValue": 2,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 10,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 4,
     "capacityPerLevel": 1
   },
-  "tcclib_attribute_modifiers": [
+  "xlvlib_attribute_modifiers": [
     {
       "id": "xlcustom:oppression_point_prime/attack_damage",
       "key": "attack_damage",

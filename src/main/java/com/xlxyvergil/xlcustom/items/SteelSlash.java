@@ -1,15 +1,15 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.fusion.FusionData;
-import com.xlxyvergil.tcclib.registry.LibMobEffects;
-import com.xlxyvergil.tcclib.util.LibEffectValues;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.tcclib.weapon.WeaponModNbt;
-import com.xlxyvergil.tcclib.weapon.api.ModifierContext;
-import com.xlxyvergil.tcclib.weapon.api.ModifierSink;
-import com.xlxyvergil.tcclib.weapon.api.OwnerKillContext;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModItem;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModProfile;
+import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.registry.LibMobEffects;
+import com.xlxyvergil.xlvlib.util.LibEffectValues;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
+import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
+import com.xlxyvergil.xlvlib.weapon.api.OwnerKillContext;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * 宿主物品 {@code steel_slash}（三变体：steel_slash / sacrifice_steel / gilded_steel_slash）。
  *
- * <p>{@code sacrifice_steel} 的暴击几率基础值由 JSON {@code tcclib_attribute_modifiers} 静态提供
+ * <p>{@code sacrifice_steel} 的暴击几率基础值由 JSON {@code xlvlib_attribute_modifiers} 静态提供
  * （key {@code crit_chance}、base 0.2、fusion_rank 缩放）；本类只负责套装运行时缩放
  * （同一武器装有 {@code sacrifice_oppression} 时乘 {@code sacrifice_set.setBonus}）。</p>
  */

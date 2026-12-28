@@ -1,6 +1,6 @@
 package com.xlxyvergil.xlcustom.registries;
 
-import com.xlxyvergil.tcclib.registry.LibRarities;
+import com.xlxyvergil.xlvlib.registry.LibRarities;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.card.XlcustomDataCardItem;
 import com.xlxyvergil.xlcustom.items.ConditionOverload;

@@ -5,15 +5,15 @@
   "icon": "xlcustom:item/sacrifice_steel",
   "modelPredicateValue": 2,
   "slotGroups": [
-    "tcclib:normal"
+    "xlvlib:normal"
   ],
   "maxLevel": 10,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "umbra",
     "capacityCost": 6,
     "capacityPerLevel": 1
   },
-  "tcclib_attribute_modifiers": [
+  "xlvlib_attribute_modifiers": [
     {
       "id": "xlcustom:sacrifice_steel/crit_chance",
       "key": "crit_chance",

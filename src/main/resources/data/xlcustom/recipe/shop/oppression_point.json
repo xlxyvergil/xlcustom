@@ -1,5 +1,5 @@
 {
-  "type": "tcclib:shop_entry",
+  "type": "xlvlib:shop_entry",
   "item": "xlcustom:oppression_point",
   "variant": "xlcustom:oppression_point",
   "currency": "minecraft:netherite_scrap",

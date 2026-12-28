@@ -4,14 +4,14 @@
   "rarity": "minecraft:common",
   "icon": "xlcustom:item/steel_slash",
   "modelPredicateValue": 1,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 5,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 4,
     "capacityPerLevel": 1
   },
-  "tcclib_attribute_modifiers": [
+  "xlvlib_attribute_modifiers": [
     {
       "id": "xlcustom:steel_slash/crit_chance",
       "key": "crit_chance",

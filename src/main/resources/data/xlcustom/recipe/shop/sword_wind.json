@@ -1,5 +1,5 @@
 {
-  "type": "tcclib:shop_entry",
+  "type": "xlvlib:shop_entry",
   "item": "xlcustom:sword_wind",
   "variant": "xlcustom:sword_wind",
   "currency": "minecraft:netherite_scrap",

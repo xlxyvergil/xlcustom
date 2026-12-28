@@ -1,11 +1,11 @@
 package com.xlxyvergil.xlcustom.client;
 
-import com.xlxyvergil.tcclib.riven.RivenAffix;
-import com.xlxyvergil.tcclib.riven.RivenAffixDef;
-import com.xlxyvergil.tcclib.riven.RivenData;
-import com.xlxyvergil.tcclib.riven.RivenLayout;
-import com.xlxyvergil.tcclib.riven.RivenType;
-import com.xlxyvergil.tcclib.weapon.WeaponModNbt;
+import com.xlxyvergil.xlvlib.riven.RivenAffix;
+import com.xlxyvergil.xlvlib.riven.RivenAffixDef;
+import com.xlxyvergil.xlvlib.riven.RivenData;
+import com.xlxyvergil.xlvlib.riven.RivenLayout;
+import com.xlxyvergil.xlvlib.riven.RivenType;
+import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

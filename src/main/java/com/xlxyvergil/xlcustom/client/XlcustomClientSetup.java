@@ -1,6 +1,6 @@
 package com.xlxyvergil.xlcustom.client;
 
-import com.xlxyvergil.tcclib.client.ItemVariantModelProperties;
+import com.xlxyvergil.xlvlib.client.ItemVariantModelProperties;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.resources.ResourceLocation;

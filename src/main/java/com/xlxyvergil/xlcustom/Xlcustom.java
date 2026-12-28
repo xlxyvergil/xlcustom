@@ -1,12 +1,12 @@
 package com.xlxyvergil.xlcustom;
 
-import com.xlxyvergil.tcclib.modding.ModdingMetadataResolver;
-import com.xlxyvergil.tcclib.registry.LibContent;
-import com.xlxyvergil.tcclib.riven.RivenHosts;
-import com.xlxyvergil.tcclib.riven.RivenItem;
-import com.xlxyvergil.tcclib.riven.RivenType;
-import com.xlxyvergil.tcclib.weapon.EquipmentAdapters;
-import com.xlxyvergil.tcclib.weapon.WeaponModRules;
+import com.xlxyvergil.xlvlib.modding.ModdingMetadataResolver;
+import com.xlxyvergil.xlvlib.registry.LibContent;
+import com.xlxyvergil.xlvlib.riven.RivenHosts;
+import com.xlxyvergil.xlvlib.riven.RivenItem;
+import com.xlxyvergil.xlvlib.riven.RivenType;
+import com.xlxyvergil.xlvlib.weapon.EquipmentAdapters;
+import com.xlxyvergil.xlvlib.weapon.WeaponModRules;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.items.MeleeEquipmentAdapter;
 import com.xlxyvergil.xlcustom.items.mods.WeaponModRestrictions;
@@ -20,9 +20,9 @@ import net.neoforged.fml.common.Mod;
 import java.util.Set;
 
 /**
- * XL的通用改装（xlcustom）入口：只做内容侧注册与向 TCCLib 0.5.0 扩展点登记规则/裂罅宿主。
+ * XL的通用改装（xlcustom）入口：只做内容侧注册与向 XLVLib 0.5.0 扩展点登记规则/裂罅宿主。
  *
- * <p><b>不调用 {@code EngineSettings.setProvider}</b>：走 TCCLib DEFAULTS，与 TCC 共存时共享经济。</p>
+ * <p><b>不调用 {@code EngineSettings.setProvider}</b>：走 XLVLib DEFAULTS，与 XLCC 共存时共享经济。</p>
  */
 @Mod(Xlcustom.MODID)
 public class Xlcustom {
@@ -35,9 +35,9 @@ public class Xlcustom {
         // ① 资格规则：变体 → 武器类型准入（近战 + riven_general；命名空间隔离只认 xlcustom:）
         WeaponModRules.registerNamespacedRestrictionResolver(100, MODID, WeaponModRestrictions::find);
 
-        // ② 数值：不设 EngineSettings provider，走 TCCLib DEFAULTS。
+        // ② 数值：不设 EngineSettings provider，走 XLVLib DEFAULTS。
 
-        // ②b 卡槽框架由 TCCLib 构造器统一注册；登记裂罅卡的逐实例极性钩子。
+        // ②b 卡槽框架由 XLVLib 构造器统一注册；登记裂罅卡的逐实例极性钩子。
         ModdingMetadataResolver.requireMetadataFor(MODID);
         ModdingMetadataResolver.registerPolarityOverride(stack -> stack.getItem() instanceof RivenItem,
                 XlcustomRivenPolarityNbt::read);

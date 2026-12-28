@@ -1,11 +1,11 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.fusion.FusionData;
-import com.xlxyvergil.tcclib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.tcclib.weapon.api.ModifierContext;
-import com.xlxyvergil.tcclib.weapon.api.ModifierSink;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModItem;
-import com.xlxyvergil.tcclib.weapon.api.WeaponModProfile;
+import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
+import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
@@ -22,7 +22,7 @@ import java.util.List;
 /**
  * 宿主物品 {@code sacrifice_oppression}（近战套装卡）。
  *
- * <p>近战伤害（{@code ATTACK_DAMAGE}）基础值由 JSON 的 {@code tcclib_attribute_modifiers} 静态提供
+ * <p>近战伤害（{@code ATTACK_DAMAGE}）基础值由 JSON 的 {@code xlvlib_attribute_modifiers} 静态提供
  * （key {@code melee_damage}、base 0.1、fusion_rank 缩放）；本类只负责套装运行时缩放：
  * 同一武器装有 {@code sacrifice_steel} 时把静态 amount 乘 {@code sacrifice_set.setBonus}。</p>
  */

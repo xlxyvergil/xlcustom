@@ -1,12 +1,12 @@
 {
   "series": "riven",
   "translationKey": "item.xlcustom.riven.general",
-  "rarity": "tcclib:rift",
+  "rarity": "xlvlib:rift",
   "icon": "xlcustom:item/border_rift",
   "modelPredicateValue": 8,
-  "slotGroups": ["tcclib:normal"],
+  "slotGroups": ["xlvlib:normal"],
   "maxLevel": 8,
-  "tcclib_modding": {
+  "xlvlib_modding": {
     "polarity": "madurai",
     "capacityCost": 10,
     "capacityPerLevel": 1

@@ -1,7 +1,7 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.xlxyvergil.tcclib.weapon.EquipmentAdapter;
-import com.xlxyvergil.tcclib.weapon.api.WeaponKind;
+import com.xlxyvergil.xlvlib.weapon.EquipmentAdapter;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponKind;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
