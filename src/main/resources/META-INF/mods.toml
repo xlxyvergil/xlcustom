@@ -18,10 +18,10 @@ modId="minecraft"
 versionRange="${minecraft_version_range}"
 mandatory=true
 
-# xlvlib 0.5.0：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
+# xlvlib 0.5.1：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
 [[dependencies.${mod_id}]]
 modId="xlvlib"
-versionRange="[0.5.0,0.6.0)"
+versionRange="[0.5.1,0.6.0)"
 mandatory=true
 ordering="AFTER"
 side="BOTH"

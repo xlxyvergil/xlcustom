@@ -19,7 +19,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import java.util.Set;
 
 /**
- * XL的通用改装（xlcustom）入口：只做内容侧注册与向 XLVLib 0.5.0 扩展点登记规则/裂罅宿主。
+ * XL的通用改装（xlcustom）入口：只做内容侧注册与向 XLVLib 0.5.1 扩展点登记规则/裂罅宿主。
  *
  * <p>引擎（改装核心、动态槽组、融合升级、裂罅引擎、泰辛/裂罅工作台、商店）全部在 XLVLib；
  * 本模组只注册 8 个近战宿主物品（含裂罅宿主）与近战数据/配置，通过公共 API 挂入。</p>
