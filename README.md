@@ -4,10 +4,10 @@
 
 ## 本地构建
 
-需要 XLVLib 0.5.0。默认从 CurseForge 的已发布文件解析依赖；本地联调时可显式传入本地构建的 XLVLib JAR。
+需要 XLVLib 0.5.1。默认从 CurseForge 的已发布文件解析依赖；本地联调时可显式传入本地构建的 XLVLib JAR。
 
 ```powershell
-.\gradlew.bat build "-PxlccLocalXlvlibJar=D:\Mods Engineering\XLVLib\XLVLib 1.21.1\xlvlib\build\libs\xlvlib-0.5.0-1.21.1.jar"
+.\gradlew.bat build "-PxlccLocalXlvlibJar=D:\Mods Engineering\TCCLib\TCCLib 1.21.1\tcclib\build\libs\xlvlib-0.5.1-1.21.1.jar"
 ```
 
 将 `build/libs/xlcustom-0.1.0-1.21.1.jar` 和对应版本的 XLVLib 一起放入 `mods/` 测试。两个模组均需安装在联机双方。

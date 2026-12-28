@@ -21,15 +21,15 @@ modId="minecraft"
 versionRange="${minecraft_version_range}"
 mandatory=true
 
-# xlvlib 0.5.0：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
+# xlvlib 0.5.1：提供完整武器改装引擎、动态槽组、货币/融合规则、双子工作台与商店/裂罅引擎。
 [[dependencies.${mod_id}]]
 modId="xlvlib"
 type="required"
-versionRange="[0.5.0,0.6.0)"
+versionRange="[0.5.1,0.6.0)"
 ordering="AFTER"
 side="BOTH"
 
-# Fused Critical Core（modId: fusedcritical）：由 xlvlib 0.5.0 jarJar 内嵌提供，这里声明版本范围。
+# Fused Critical Core（modId: fusedcritical）：由 xlvlib 0.5.1 jarJar 内嵌提供，这里声明版本范围。
 [[dependencies.${mod_id}]]
 modId="fusedcritical"
 type="required"

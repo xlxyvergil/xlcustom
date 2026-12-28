@@ -20,7 +20,7 @@ import net.neoforged.fml.common.Mod;
 import java.util.Set;
 
 /**
- * XL的通用改装（xlcustom）入口：只做内容侧注册与向 XLVLib 0.5.0 扩展点登记规则/裂罅宿主。
+ * XL的通用改装（xlcustom）入口：只做内容侧注册与向 XLVLib 0.5.1 扩展点登记规则/裂罅宿主。
  *
  * <p><b>不调用 {@code EngineSettings.setProvider}</b>：走 XLVLib DEFAULTS，与 XLCC 共存时共享经济。</p>
  */
