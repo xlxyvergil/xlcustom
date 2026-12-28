@@ -2,6 +2,24 @@
 
 每个版本对应一个 `## v<mod_version>-<minecraft_version>` 小节，GitHub Release 与 CurseForge 更新说明均从这里读取。
 
+## v0.1.1-1.20.1
+
+### 中文
+
+适用于 Forge 1.20.1（Java 17）。需要 XLVLib 0.5.1。
+
+- 适配 XLVLib 0.5.1：依赖库 modid 改为 `xlvlib`，物品／配方／属性等命名空间与数据结构字段（`xlvlib_modding`、`xlvlib_attribute_modifiers`、`xlcc_variant` 等）同步更新；CurseMaven 坐标改用 `curse.maven:xlvlib-1853695`。
+- 随 XLVLib 0.5.1 获得泰辛工作台极性更换改进：更换极性不再要求槽位为空；改后容量不足时只自动卸下被改极性槽位的卡牌到背包，放不下则掉落在玩家身边。
+- 破坏性：旧版数据包字段（`tcc_variant` 等）与旧存档物品 NBT 不自动迁移，升级前请备份。
+
+### English
+
+For Forge 1.20.1 (Java 17). Requires XLVLib 0.5.1.
+
+- Adapted to XLVLib 0.5.1: the library mod id is now `xlvlib`; namespaces and data fields (`xlvlib_modding`, `xlvlib_attribute_modifiers`, `xlcc_variant`, ...) were updated, and the CurseMaven coordinate is now `curse.maven:xlvlib-1853695`.
+- Picks up the XLVLib 0.5.1 Teshin workbench polarity change: polarizing a slot no longer requires an empty slot; if the build exceeds capacity afterwards, only the card in the changed slot is uninstalled to the player's inventory (or dropped next to the player if the inventory is full).
+- Breaking: old datapack fields (`tcc_variant`, ...) and old item NBT are not migrated automatically; back up saves before upgrading.
+
 ## v0.1.0-1.20.1
 
 ### 中文
