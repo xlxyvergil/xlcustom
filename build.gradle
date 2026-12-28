@@ -63,10 +63,11 @@ neoForge {
     }
 }
 
+apply from: 'gradle/xlvlib.gradle'
+
 dependencies {
-    // XLVLib 0.5.1：本模组唯一必需库。fusedcritical 由 xlvlib jarJar 内嵌提供，
+    // XLVLib：本模组唯一必需库。fusedcritical 由 xlvlib jarJar 内嵌提供，
     // 本模组只在属性字符串里写 "fusedcritical:crit_chance"，不 import 它的类。
-    // 默认坐标用 curse.maven:xlvlib-1853695:${xlvlib_cf}（已发布的 XLVLib 0.5.1 文件）；
     // 本地联调仍可显式 -PxlccLocalXlvlibJar=<Mojmap jar>。
     def xlccLocalXlvlibJar = project.findProperty('xlccLocalXlvlibJar') ?: project.findProperty('localXlvlibJar')
     if (xlccLocalXlvlibJar != null) {
@@ -76,7 +77,7 @@ dependencies {
         }
         implementation files(resolvedXlvlibJar)
     } else {
-        implementation "curse.maven:xlvlib-1853695:${xlvlib_cf}"
+        implementation "curse.maven:xlvlib-1853695:${project.ext.resolveXlvlibFileId()}"
     }
 }
 
