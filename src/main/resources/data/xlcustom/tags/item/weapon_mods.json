@@ -22,6 +22,8 @@
     "xlcustom:primary_acuity",
     "xlcustom:rifle_elementalist",
     "xlcustom:deft_tempo",
-    "xlcustom:target_acquired"
+    "xlcustom:target_acquired",
+    "xlcustom:weakness_sense",
+    "xlcustom:critical_delay"
   ]
 }

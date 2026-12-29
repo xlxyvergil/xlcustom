@@ -56,5 +56,7 @@
   "tooltip.xlcustom.bow.harmful": "+%1$s%% damage per active harmful effect type",
   "tooltip.xlcustom.bow.tempo": "On Headshot: +%1$s%% movement speed for %2$s seconds",
   "tooltip.xlcustom.triggered_effect.invalid": "Invalid triggered effect data; effects disabled.",
-  "triggered_effect.xlcustom.bow_headshot": "Bow Headshot"
+  "triggered_effect.xlcustom.bow_headshot": "Bow Headshot",
+  "item.xlcustom.weakness_sense": "§6Weakness Sense",
+  "item.xlcustom.critical_delay": "§6Critical Delay"
 }

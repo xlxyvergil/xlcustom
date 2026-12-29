@@ -53,7 +53,8 @@ public final class XlcustomItems {
         List<DeferredHolder<Item, Item>> cards = new ArrayList<>();
         for (String id : List.of("vigilante_fervor", "shred", "speed_trigger", "feathered_arrows",
                 "spring_loaded_broadhead", "vigilante_armaments", "vigilante_offense", "semi_rifle_cannonade",
-                "spectral_serration", "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired")) {
+                "spectral_serration", "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired",
+                "weakness_sense", "critical_delay")) {
             cards.add(register(id, () -> new com.xlxyvergil.xlcustom.bow.BowCardItem(props(), id)));
         }
         return List.copyOf(cards);

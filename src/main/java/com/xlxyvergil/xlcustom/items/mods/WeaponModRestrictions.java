@@ -21,7 +21,8 @@ public final class WeaponModRestrictions {
         put(WeaponRestriction.any(), "kikaku_ichijin");
         put(WeaponRestriction.bowOnly(), "vigilante_fervor", "shred", "speed_trigger", "feathered_arrows",
                 "spring_loaded_broadhead", "vigilante_armaments", "vigilante_offense", "semi_rifle_cannonade",
-                "spectral_serration", "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired");
+                "spectral_serration", "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired",
+                "weakness_sense", "critical_delay");
         put(MELEE_RULE,
                 "condition_overload",
                 "dismemberment",
