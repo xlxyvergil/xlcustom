@@ -64,8 +64,11 @@ neoForge {
 }
 
 apply from: 'gradle/xlvlib.gradle'
+apply from: 'gradle/fusedcrit.gradle'
 
 dependencies {
+    // Fused Critical Core：开发运行期自动追踪最新已审核正式版；不下发到产物，正式环境仍由 XLVLib 内嵌。
+    runtimeOnly "curse.maven:fused-critical-1859610:${project.ext.resolveFusedCritFileId()}"
     // XLVLib：本模组唯一必需库。fusedcritical 由 xlvlib jarJar 内嵌提供，
     // 本模组只在属性字符串里写 "fusedcritical:crit_chance"，不 import 它的类。
     // 本地联调仍可显式 -PxlccLocalXlvlibJar=<Mojmap jar>。
