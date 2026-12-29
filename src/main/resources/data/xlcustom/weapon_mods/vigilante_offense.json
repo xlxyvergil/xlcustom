@@ -1,0 +1,16 @@
+{
+  "series": "vigilante_offense",
+  "translationKey": "item.xlcustom.vigilante_offense",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/vigilante_offense",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  }
+}

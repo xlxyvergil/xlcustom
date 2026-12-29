@@ -29,6 +29,41 @@
       "item": "xlcustom:steel_slash",
       "variant": "xlcustom:gilded_steel_slash",
       "weight": 110
+    },
+    {
+      "item": "xlcustom:shred",
+      "variant": "xlcustom:shred",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:spring_loaded_broadhead",
+      "variant": "xlcustom:spring_loaded_broadhead",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:vigilante_offense",
+      "variant": "xlcustom:vigilante_offense",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:spectral_serration",
+      "variant": "xlcustom:spectral_serration",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:primary_acuity",
+      "variant": "xlcustom:primary_acuity",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:deft_tempo",
+      "variant": "xlcustom:deft_tempo",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:target_acquired",
+      "variant": "xlcustom:target_acquired",
+      "weight": 2025
     }
   ]
 }

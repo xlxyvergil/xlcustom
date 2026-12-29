@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "xlcustom:item/speed_trigger",
+    "layer1": "xlcustom:item/border_uncommon"
+  }
+}

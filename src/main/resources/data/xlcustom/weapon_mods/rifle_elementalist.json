@@ -1,0 +1,16 @@
+{
+  "series": "rifle_elementalist",
+  "translationKey": "item.xlcustom.rifle_elementalist",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/rifle_elementalist",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  }
+}

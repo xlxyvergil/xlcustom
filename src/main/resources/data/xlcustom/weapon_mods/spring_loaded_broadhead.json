@@ -1,0 +1,16 @@
+{
+  "series": "spring_loaded_broadhead",
+  "translationKey": "item.xlcustom.spring_loaded_broadhead",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/spring_loaded_broadhead",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  }
+}

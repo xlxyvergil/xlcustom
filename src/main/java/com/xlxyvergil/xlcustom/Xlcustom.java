@@ -35,6 +35,7 @@ public class Xlcustom {
     public Xlcustom(FMLJavaModLoadingContext context) {
         // COMMON 配置（xlcustom-common.toml）
         XlcustomConfig.register(context);
+        com.xlxyvergil.xlcustom.bow.BowCardHooks.register();
 
         // ① 资格规则：变体 → 武器类型准入（近战 + riven_general；命名空间隔离只认 xlcustom:）
         WeaponModRules.registerNamespacedRestrictionResolver(100, MODID, WeaponModRestrictions::find);

@@ -9,6 +9,19 @@
     "xlcustom:sword_wind",
     "xlcustom:kikaku_ichijin",
     "xlcustom:riven",
-    "xlvlib:riven"
+    "xlvlib:riven",
+    "xlcustom:vigilante_fervor",
+    "xlcustom:shred",
+    "xlcustom:speed_trigger",
+    "xlcustom:feathered_arrows",
+    "xlcustom:spring_loaded_broadhead",
+    "xlcustom:vigilante_armaments",
+    "xlcustom:vigilante_offense",
+    "xlcustom:semi_rifle_cannonade",
+    "xlcustom:spectral_serration",
+    "xlcustom:primary_acuity",
+    "xlcustom:rifle_elementalist",
+    "xlcustom:deft_tempo",
+    "xlcustom:target_acquired"
   ]
 }

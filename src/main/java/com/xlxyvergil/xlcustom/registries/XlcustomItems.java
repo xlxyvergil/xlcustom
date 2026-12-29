@@ -51,6 +51,18 @@ public final class XlcustomItems {
     public static final RegistryObject<Item> SWORD_WIND = register("sword_wind", () -> new XlcustomDataCardItem(props(), "sword_wind", "sword_wind_prime"));
     public static final RegistryObject<Item> KIKAKU_ICHIJIN = register("kikaku_ichijin", () -> new KikakuIchijin(props()));
 
+    public static final List<RegistryObject<Item>> BOW_CARDS = registerBowCards();
+
+    private static List<RegistryObject<Item>> registerBowCards() {
+        List<RegistryObject<Item>> cards = new ArrayList<>();
+        for (String id : List.of("vigilante_fervor", "shred", "speed_trigger", "feathered_arrows",
+                "spring_loaded_broadhead", "vigilante_armaments", "vigilante_offense", "semi_rifle_cannonade",
+                "spectral_serration", "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired")) {
+            cards.add(register(id, () -> new com.xlxyvergil.xlcustom.bow.BowCardItem(props(), id)));
+        }
+        return List.copyOf(cards);
+    }
+
     /** 已揭示的裂罅宿主（xlcustom:riven，继承 XLVLib 通用 RivenItem；只发 xlcustom:riven_general 一个变体）。 */
     public static final RegistryObject<Item> RIVEN = register("riven",
             () -> new XlcustomRivenItem(new Item.Properties().stacksTo(1).rarity(LibRarities.RIFT)));
