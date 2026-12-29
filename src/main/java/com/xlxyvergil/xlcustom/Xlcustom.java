@@ -11,6 +11,7 @@ import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.items.MeleeEquipmentAdapter;
 import com.xlxyvergil.xlcustom.items.mods.WeaponModRestrictions;
 import com.xlxyvergil.xlcustom.modding.XlcustomRivenPolarityNbt;
+import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
@@ -53,7 +54,10 @@ public class Xlcustom {
         // ④ 标签扩展：读 tag xlcustom:melee_weapons → WeaponKind.melee()
         EquipmentAdapters.register(new MeleeEquipmentAdapter());
 
-        // ⑤ 内容物品：8 个宿主（4 数据卡宿主 + 3 特殊宿主 + 裂罅宿主）
+        // ⑤ XLCustom 自有状态效果（镀层斩铁等）
+        XlcustomEffects.EFFECTS.register(context.getModEventBus());
+
+        // ⑥ 内容物品：8 个宿主（4 数据卡宿主 + 3 特殊宿主 + 裂罅宿主）
         XlcustomItems.ITEMS.register(context.getModEventBus());
     }
 }
