@@ -12,5 +12,15 @@
     "polarity": "madurai",
     "capacityCost": 10,
     "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "broadhead_distance": {
+      "base": 90,
+      "per_rank": -12
+    },
+    "broadhead_multiplier": {
+      "base": 1.8
+    }
   }
 }

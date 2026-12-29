@@ -1,6 +1,8 @@
 package com.xlxyvergil.xlcustom.client;
 
+import com.xlxyvergil.xlvlib.attribute.LibAttributes;
 import com.xlxyvergil.xlvlib.client.ItemVariantModelProperties;
+import com.xlxyvergil.xlvlib.client.workbench.WeaponModStats;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +22,10 @@ public final class XlcustomClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemVariantModelProperties.registerAll(
-                ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "weapon_mod_variant"), XlcustomItems.allItems()));
+        event.enqueueWork(() -> {
+            WeaponModStats.registerFormat(LibAttributes.BOW_PIERCE, WeaponModStats.ValueFormat.FLAT_DECIMAL);
+            ItemVariantModelProperties.registerAll(
+                    ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "weapon_mod_variant"), XlcustomItems.allItems());
+        });
     }
 }

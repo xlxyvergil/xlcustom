@@ -12,5 +12,26 @@
     "polarity": "naramon",
     "capacityCost": 6,
     "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlcustom:primary_acuity/headshot_damage",
+      "key": "headshot_damage",
+      "attribute": "xlvlib:bow_headshot_damage",
+      "operation": "add_value",
+      "scaling": "fusion_rank",
+      "base": 0.636,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {
+    "primary_crit_bonus": {
+      "base": 0.636,
+      "per_rank": 0.636
+    }
   }
 }
