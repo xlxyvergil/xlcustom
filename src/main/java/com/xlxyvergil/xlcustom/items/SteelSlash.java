@@ -1,24 +1,22 @@
 package com.xlxyvergil.xlcustom.items;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
+import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.effect.GildedSteelSlashEffect;
-import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
+import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
-import com.xlxyvergil.xlvlib.weapon.api.OwnerKillContext;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
-import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
-import com.xlxyvergil.xlcustom.config.XlcustomConfig;
-import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -33,11 +31,15 @@ import java.util.List;
  * <p>{@code sacrifice_steel} 的暴击几率基础值由 JSON {@code xlvlib_attribute_modifiers} 静态提供
  * （key {@code crit_chance}、base 0.2、fusion_rank 缩放）；本类只负责套装运行时缩放
  * （同一武器装有 {@code sacrifice_oppression} 时乘 {@code sacrifice_set.setBonus}）。</p>
+ *
+ * <p>{@code gilded_steel_slash} 的击杀叠层 Buff 由变体 JSON 的 {@code xlvlib_stack_effects}
+ * 经 XLVLib 按 {@code melee_kill} 触发施加，tooltip 从同一份条目读取数值；本类不再手写叠层。</p>
  */
 public class SteelSlash extends WeaponModItem {
 
     private static final String VARIANT_SACRIFICE_STEEL = "sacrifice_steel";
     private static final String VARIANT_GILDED_STEEL_SLASH = "gilded_steel_slash";
+    private static final String GILDED_STACK_EFFECT = "xlcustom:gilded_steel_slash";
 
     public SteelSlash(Item.Properties properties) {
         super(properties, "steel_slash", "sacrifice_steel", "gilded_steel_slash");
@@ -72,42 +74,6 @@ public class SteelSlash extends WeaponModItem {
     }
 
     @Override
-    protected void onLivingDeath(OwnerKillContext ctx) {
-        if (!(ctx.attacker() instanceof Player player)) {
-            return;
-        }
-        if (!VARIANT_GILDED_STEEL_SLASH.equals(ctx.profile().variantId())) {
-            return;
-        }
-        if (!XlcustomEffects.bind()) {
-            return;
-        }
-        applyGildedStackingBuff(player, ctx.modStack(), XlcustomEffects.GILDED_STEEL_SLASH,
-                XlcustomConfig.GILDED_STEEL_SLASH_DURATION.get(), XlcustomConfig.GILDED_STEEL_SLASH_MAX_STACKS.get());
-    }
-
-    private static void applyStackingBuff(Player player, Holder<MobEffect> effect, int durationSeconds,
-                                          int maxStackCount, int addAmount) {
-        int ticks = durationSeconds * 20;
-        MobEffectInstance existing = player.getEffect(effect);
-        if (existing != null) {
-            int maxAmplifier = maxStackCount * addAmount;
-            int newAmplifier = Math.min(existing.getAmplifier() + addAmount, maxAmplifier);
-            player.addEffect(new MobEffectInstance(effect, ticks, newAmplifier, false, false, true));
-        } else {
-            player.addEffect(new MobEffectInstance(effect, ticks, addAmount, false, false, true));
-        }
-    }
-
-    private static void applyGildedStackingBuff(Player player, ItemStack modStack, Holder<MobEffect> effect,
-                                                int durationSeconds, int maxStacks) {
-        int level = Math.max(1, FusionData.from(modStack).level());
-        int maxLevel = FusionData.from(modStack).maxLevel();
-        int maxStackCount = maxLevel > 0 ? maxStacks / maxLevel : maxStacks;
-        applyStackingBuff(player, effect, durationSeconds, maxStackCount, level);
-    }
-
-    @Override
     protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
                                          List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         String variantId = definition.id().getPath();
@@ -124,23 +90,79 @@ public class SteelSlash extends WeaponModItem {
         } else {
             XlcustomStaticModifiers.appendStaticLines(definition.id(), fusion, tooltip);
             if (VARIANT_GILDED_STEEL_SLASH.equals(variantId)) {
-                double perLevel = GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL * 100;
-                double bonus = perLevel * (fusion.level() + 1);
-                int maxStacks = maxStacks(fusion);
-                tooltip.add(Component.translatable("item.xlcustom.gilded_steel_slash.effect_kill",
-                                String.format("%+.0f", bonus),
-                                maxStacks,
-                                XlcustomConfig.GILDED_STEEL_SLASH_DURATION.get())
-                        .withStyle(ChatFormatting.WHITE));
+                appendStackTooltip(definition, fusion, tooltip);
             }
         }
 
         tooltip.add(Component.literal(""));
     }
 
-    private static int maxStacks(FusionData data) {
-        int maxLevel = data.maxLevel();
-        int stacks = XlcustomConfig.GILDED_STEEL_SLASH_MAX_STACKS.get();
-        return maxLevel > 0 ? stacks / maxLevel : stacks;
+    /**
+     * Renders the gilded kill-stack line from the variant JSON's {@code xlvlib_stack_effects} entry:
+     * per-stack value uses {@code per_rank[rank]} amplifier units, followed by {@code max_stacks} and
+     * {@code duration_seconds}. Missing or malformed data renders the shared invalid line instead of throwing.
+     */
+    private static void appendStackTooltip(ItemVariantDefinition definition, FusionData fusion,
+                                           List<Component> tooltip) {
+        JsonObject raw = ItemVariantDatapackSource.findRawJson(definition.id());
+        JsonObject entry = stackEntry(raw, GILDED_STACK_EFFECT);
+        int units = entry == null ? 0 : unitsAt(entry.get("per_rank"), fusion);
+        int maxStacks = entry == null ? 0 : positiveInt(entry.get("max_stacks"));
+        int seconds = entry == null ? 0 : positiveInt(entry.get("duration_seconds"));
+        if (seconds > Integer.MAX_VALUE / 20) seconds = 0;
+        if (units <= 0 || maxStacks <= 0 || seconds <= 0) {
+            tooltip.add(Component.translatable("tooltip.xlcustom.triggered_effect.invalid")
+                    .withStyle(ChatFormatting.RED));
+            return;
+        }
+        double bonus = GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL * units * 100.0D;
+        tooltip.add(Component.translatable("item.xlcustom.gilded_steel_slash.effect_kill",
+                        String.format("%+.0f", bonus),
+                        maxStacks,
+                        seconds)
+                .withStyle(ChatFormatting.WHITE));
+    }
+
+    @Nullable
+    private static JsonObject stackEntry(@Nullable JsonObject raw, String effectId) {
+        if (raw == null || !raw.has("xlvlib_stack_effects") || !raw.get("xlvlib_stack_effects").isJsonArray()) {
+            return null;
+        }
+        for (JsonElement element : raw.getAsJsonArray("xlvlib_stack_effects")) {
+            if (element == null || !element.isJsonObject()) continue;
+            JsonObject candidate = element.getAsJsonObject();
+            JsonElement effect = candidate.get("effect");
+            if (effect != null && effect.isJsonPrimitive() && effect.getAsJsonPrimitive().isString()
+                    && effectId.equals(effect.getAsString())) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static int unitsAt(@Nullable JsonElement element, FusionData fusion) {
+        if (element == null || !element.isJsonArray()) return 0;
+        JsonArray array = element.getAsJsonArray();
+        int rank = fusion.level();
+        int maxLevel = fusion.maxLevel();
+        if (maxLevel < 0 || rank < 0 || rank > maxLevel || array.size() != (long) maxLevel + 1 || rank >= array.size()) {
+            return 0;
+        }
+        for (JsonElement value : array) if (!validNumber(value)) return 0;
+        double units = array.get(rank).getAsDouble();
+        if (!(units >= 1 && units == Math.floor(units) && units <= 1_000_000)) return 0;
+        return (int) units;
+    }
+
+    private static int positiveInt(@Nullable JsonElement element) {
+        if (!validNumber(element)) return 0;
+        double value = element.getAsDouble();
+        if (!(value >= 1 && value == Math.floor(value) && value <= Integer.MAX_VALUE)) return 0;
+        return (int) value;
+    }
+
+    private static boolean validNumber(@Nullable JsonElement value) {
+        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber()
+                && Double.isFinite(value.getAsDouble()) && value.getAsDouble() >= 0;
     }
 }

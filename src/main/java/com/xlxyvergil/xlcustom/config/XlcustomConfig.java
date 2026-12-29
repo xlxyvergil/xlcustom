@@ -7,10 +7,11 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * 本 mod 的 COMMON 配置（文件名 {@code xlcustom-common.toml}）。
  *
- * <p>只包含 7 个近战动态参数键，默认值与 XLCC 迁移前一致。
+ * <p>只包含 5 个近战动态参数键，默认值与迁移前一致。
  * sacrifice 套装的基础属性值（sacrifice_oppression.meleeDamage / sacrifice_steel.critChance）
  * 已迁进各自 JSON 的 {@code xlvlib_attribute_modifiers}，这里只保留 {@code sacrifice_set.setBonus}
- * 这一个套装运行时缩放参数。融合/裂罅经济不复制（走 XLVLib DEFAULTS）。</p>
+ * 这一个套装运行时缩放参数。{@code gilded_steel_slash} 的击杀叠层 Buff 改由变体 JSON 的
+ * {@code xlvlib_stack_effects} 驱动，不再保留配置项。融合/裂罅经济不复制（走 XLVLib DEFAULTS）。</p>
  */
 public final class XlcustomConfig {
 
@@ -21,9 +22,6 @@ public final class XlcustomConfig {
     public static final ModConfigSpec.DoubleValue KIKAKU_ICHIJIN_HEALTH_MULTIPLIER;
     public static final ModConfigSpec.BooleanValue KIKAKU_ICHIJIN_DESTROY_UNBREAKABLE_BLOCKS;
     public static final ModConfigSpec.BooleanValue KIKAKU_ICHIJIN_DESTROY_NORMAL_BLOCKS;
-
-    public static final ModConfigSpec.IntValue GILDED_STEEL_SLASH_DURATION;
-    public static final ModConfigSpec.IntValue GILDED_STEEL_SLASH_MAX_STACKS;
 
     public static final ModConfigSpec.DoubleValue SACRIFICE_SET_BONUS;
 
@@ -48,16 +46,6 @@ public final class XlcustomConfig {
         KIKAKU_ICHIJIN_DESTROY_NORMAL_BLOCKS = builder
                 .comment("是否摧毁普通方块")
                 .define("destroyNormalBlocks", false);
-        builder.pop();
-
-        builder.comment("GildedSteelSlash：镀层斩铁的暴击几率 Buff（每级数值与持续时间走这里）。");
-        builder.push("gilded_steel_slash");
-        GILDED_STEEL_SLASH_DURATION = builder
-                .comment("Buff持续时间(秒) (基础值: 20)")
-                .defineInRange("duration", 20, 1, 300);
-        GILDED_STEEL_SLASH_MAX_STACKS = builder
-                .comment("最大buff等级 (基础值: 48)")
-                .defineInRange("maxStacks", 48, 1, 200);
         builder.pop();
 
         builder.comment("SacrificeSet：牺牲套装（压迫点 + 斩铁）同时安装的加成倍率（各等级统一生效）。");
