@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.xlxyvergil.xlvlib.registry.LibContent;
 import com.xlxyvergil.xlvlib.riven.RivenData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantStacks;
+import com.xlxyvergil.xlvlib.client.CreativeTabWeaponMods;
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
@@ -25,7 +25,8 @@ import java.util.List;
 /**
  * 创造模式物品栏「xl的通用改装」。
  *
- * <p>共 8 个宿主物品、12 个变体（10 近战卡 + riven_general + kikaku_ichijin）。</p>
+ * <p>裂罅样品与未揭秘固定在最前；其余所有武器改装卡由 XLVLib 的
+ * {@link CreativeTabWeaponMods} 固定规则按稀有度排序（库内统一顺序）。</p>
  */
 @EventBusSubscriber(modid = Xlcustom.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class XlcustomCreativeTab {
@@ -36,6 +37,7 @@ public final class XlcustomCreativeTab {
 
     private static volatile boolean SAMPLE_CHECKED;
 
+    /** 展示条目总数（裂罅样品 1 + 未揭秘 1 + 旧宿主固定变体 11 = 13，再加两批单变体新卡）。 */
     public static final int ENTRY_COUNT = 13 + XlcustomItems.MELEE_CARDS.size() + XlcustomItems.BOW_CARDS.size();
 
     public static final ResourceLocation TAB_ID = ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "melee_tab");
@@ -76,24 +78,7 @@ public final class XlcustomCreativeTab {
                 .withTabsAfter(CreativeModeTabs.FOOD_AND_DRINKS)
                 .displayItems((parameters, output) -> {
                     addRivenSamples(output);
-
-                    put(output, XlcustomItems.OPPRESSION_POINT, "oppression_point");
-                    put(output, XlcustomItems.SWORD_WIND, "sword_wind");
-                    put(output, XlcustomItems.STEEL_SLASH, "steel_slash");
-                    put(output, XlcustomItems.DISMEMBERMENT, "dismemberment");
-
-                    put(output, XlcustomItems.CONDITION_OVERLOAD, "condition_overload");
-
-                    put(output, XlcustomItems.OPPRESSION_POINT, "oppression_point_prime");
-                    put(output, XlcustomItems.SWORD_WIND, "sword_wind_prime");
-                    put(output, XlcustomItems.SACRIFICE_OPPRESSION, "sacrifice_oppression");
-                    put(output, XlcustomItems.STEEL_SLASH, "sacrifice_steel");
-
-                    put(output, XlcustomItems.STEEL_SLASH, "gilded_steel_slash");
-
-                    put(output, XlcustomItems.KIKAKU_ICHIJIN, "kikaku_ichijin");
-                    for (var card : XlcustomItems.MELEE_CARDS) put(output, card, card.getId().getPath());
-                    for (var card : XlcustomItems.BOW_CARDS) put(output, card, card.getId().getPath());
+                    CreativeTabWeaponMods.addSorted(output, XlcustomItems.allItems());
                 })
                 .build();
     }
@@ -137,15 +122,4 @@ public final class XlcustomCreativeTab {
         }
     }
 
-    private static void put(CreativeModeTab.Output output, DeferredHolder<Item, Item> host, String variantId) {
-        ItemStack stack = ItemVariantStacks.of(host.get(), ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, variantId));
-        if (stack.isEmpty()) {
-            warnMissingVariantOnce(variantId);
-            return;
-        }
-        if (stack.getCount() != 1) {
-            stack.setCount(1);
-        }
-        output.accept(stack);
-    }
 }

@@ -31,9 +31,9 @@ public final class WeaponModRestrictions {
                 "steel_slash", "sacrifice_steel", "gilded_steel_slash",
                 "sword_wind", "sword_wind_prime",
                 "riven_general", "quickening",
-                "berserker_fury", "amalgam_organ_shatter", "blood_rush", "steel_slash_expert", "body_count",
+                "berserker_fury", "amalgam_organ_shatter", "blood_rush", "body_count",
                 "healing_return", "drifting_contact", "fury", "fury_prime", "martial_fury", "true_punishment",
-                "dismemberment_expert", "spoiled_strike", "gladiator_might", "gladiator_rush", "gladiator_vice",
+                "spoiled_strike", "gladiator_might", "gladiator_rush", "gladiator_vice",
                 "melee_elementalist", "corrupt_charge", "galvanized_reflex");
     }
 

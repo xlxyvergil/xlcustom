@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "xlcustom:item/steel_slash_expert",
-    "layer1": "xlcustom:item/border_common"
-  }
-}
