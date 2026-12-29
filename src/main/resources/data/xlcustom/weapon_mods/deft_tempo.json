@@ -1,0 +1,16 @@
+{
+  "series": "deft_tempo",
+  "translationKey": "item.xlcustom.deft_tempo",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/deft_tempo",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  }
+}

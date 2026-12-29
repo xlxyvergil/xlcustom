@@ -1,0 +1,16 @@
+{
+  "series": "feathered_arrows",
+  "translationKey": "item.xlcustom.feathered_arrows",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/feathered_arrows",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  }
+}

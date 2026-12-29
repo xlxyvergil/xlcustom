@@ -1,0 +1,7 @@
+{
+  "type": "xlvlib:shop_entry",
+  "item": "xlcustom:feathered_arrows",
+  "variant": "xlcustom:feathered_arrows",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

@@ -1,0 +1,16 @@
+{
+  "series": "semi_rifle_cannonade",
+  "translationKey": "item.xlcustom.semi_rifle_cannonade",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/semi_rifle_cannonade",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  }
+}

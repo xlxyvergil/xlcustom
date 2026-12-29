@@ -1,0 +1,16 @@
+{
+  "series": "speed_trigger",
+  "translationKey": "item.xlcustom.speed_trigger",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/speed_trigger",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "series": "primary_acuity",
+  "translationKey": "item.xlcustom.primary_acuity",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/primary_acuity",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  }
+}

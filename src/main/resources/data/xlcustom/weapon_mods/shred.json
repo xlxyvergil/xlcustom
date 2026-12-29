@@ -1,0 +1,16 @@
+{
+  "series": "shred",
+  "translationKey": "item.xlcustom.shred",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/shred",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  }
+}
