@@ -1,8 +1,8 @@
 package com.xlxyvergil.xlcustom.items;
 
+import com.xlxyvergil.xlcustom.effect.GildedSteelSlashEffect;
+import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
-import com.xlxyvergil.xlvlib.registry.LibMobEffects;
-import com.xlxyvergil.xlvlib.util.LibEffectValues;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
@@ -79,7 +79,10 @@ public class SteelSlash extends WeaponModItem {
         if (!VARIANT_GILDED_STEEL_SLASH.equals(ctx.profile().variantId())) {
             return;
         }
-        applyGildedStackingBuff(player, ctx.modStack(), LibMobEffects.GILDED_STEEL_SLASH,
+        if (!XlcustomEffects.bind()) {
+            return;
+        }
+        applyGildedStackingBuff(player, ctx.modStack(), XlcustomEffects.GILDED_STEEL_SLASH,
                 XlcustomConfig.GILDED_STEEL_SLASH_DURATION.get(), XlcustomConfig.GILDED_STEEL_SLASH_MAX_STACKS.get());
     }
 
@@ -121,7 +124,7 @@ public class SteelSlash extends WeaponModItem {
         } else {
             XlcustomStaticModifiers.appendStaticLines(definition.id(), fusion, tooltip);
             if (VARIANT_GILDED_STEEL_SLASH.equals(variantId)) {
-                double perLevel = LibEffectValues.value(LibEffectValues.KEY_GILDED_STEEL_SLASH) * 100;
+                double perLevel = GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL * 100;
                 double bonus = perLevel * (fusion.level() + 1);
                 int maxStacks = maxStacks(fusion);
                 tooltip.add(Component.translatable("item.xlcustom.gilded_steel_slash.effect_kill",
