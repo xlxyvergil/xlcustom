@@ -1,0 +1,31 @@
+{
+  "series": "steel_slash_expert",
+  "translationKey": "item.xlcustom.steel_slash_expert",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/steel_slash_expert",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlcustom:steel_slash_expert/crit_chance",
+      "key": "crit_chance",
+      "attribute": "fusedcritical:crit_chance",
+      "operation": "add_multiplied_base",
+      "base": 0.2,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "blue",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

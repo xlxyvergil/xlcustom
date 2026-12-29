@@ -2,6 +2,7 @@ package com.xlxyvergil.xlcustom.registries;
 
 import com.xlxyvergil.xlcustom.Xlcustom;
 import com.xlxyvergil.xlcustom.effect.GildedSteelSlashEffect;
+import com.xlxyvergil.xlvlib.attribute.LibAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +28,13 @@ public final class XlcustomEffects {
     public static final DeferredHolder<MobEffect, MobEffect> BOW_DEFT_TEMPO =
             EFFECTS.register("bow_deft_tempo", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x8EE8A1) {});
 
+    public static final DeferredHolder<MobEffect, MobEffect> BERSERKER_FURY =
+            EFFECTS.register("berserker_fury", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xD43A32) {});
+
+    /** 连击击杀初始连击叠层效果（状态栏显示）：模板 amount 1.0，由 amplifier+1 承载总加成。 */
+    public static final DeferredHolder<MobEffect, MobEffect> GALVANIZED_REFLEX =
+            EFFECTS.register("galvanized_reflex", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xD9A441) {});
+
     public static final double BOW_TEMPO_SPEED_PER_STEP = 0.05D;
     private static final ResourceLocation BOW_TEMPO_ID =
             ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "bow_deft_tempo");
@@ -46,6 +54,12 @@ public final class XlcustomEffects {
         if (!bowBound) {
             BOW_DEFT_TEMPO.get().addAttributeModifier(Attributes.MOVEMENT_SPEED, BOW_TEMPO_ID,
                     BOW_TEMPO_SPEED_PER_STEP, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            BERSERKER_FURY.get().addAttributeModifier(Attributes.ATTACK_SPEED,
+                    ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "berserker_fury"),
+                    0.05833D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            GALVANIZED_REFLEX.get().addAttributeModifier(LibAttributes.INITIAL_COMBO,
+                    ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "galvanized_reflex"),
+                    1.0D, AttributeModifier.Operation.ADD_VALUE);
             bowBound = true;
         }
         if (gildedBound) {

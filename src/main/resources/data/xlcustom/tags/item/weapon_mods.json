@@ -24,6 +24,26 @@
     "xlcustom:deft_tempo",
     "xlcustom:target_acquired",
     "xlcustom:weakness_sense",
-    "xlcustom:critical_delay"
+    "xlcustom:critical_delay",
+    "xlcustom:quickening",
+    "xlcustom:berserker_fury",
+    "xlcustom:amalgam_organ_shatter",
+    "xlcustom:blood_rush",
+    "xlcustom:steel_slash_expert",
+    "xlcustom:body_count",
+    "xlcustom:healing_return",
+    "xlcustom:drifting_contact",
+    "xlcustom:fury",
+    "xlcustom:fury_prime",
+    "xlcustom:martial_fury",
+    "xlcustom:true_punishment",
+    "xlcustom:dismemberment_expert",
+    "xlcustom:spoiled_strike",
+    "xlcustom:gladiator_might",
+    "xlcustom:gladiator_rush",
+    "xlcustom:gladiator_vice",
+    "xlcustom:melee_elementalist",
+    "xlcustom:corrupt_charge",
+    "xlcustom:galvanized_reflex"
   ]
 }

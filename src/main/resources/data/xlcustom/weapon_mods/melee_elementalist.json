@@ -1,0 +1,23 @@
+{
+  "series": "melee_elementalist",
+  "translationKey": "item.xlcustom.melee_elementalist",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/melee_elementalist",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "harmful_damage": {
+      "base": 0.15,
+      "per_rank": 0.15
+    }
+  }
+}

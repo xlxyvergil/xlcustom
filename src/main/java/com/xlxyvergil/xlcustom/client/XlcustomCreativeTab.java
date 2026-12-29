@@ -36,7 +36,7 @@ public final class XlcustomCreativeTab {
 
     private static volatile boolean SAMPLE_CHECKED;
 
-    public static final int ENTRY_COUNT = 26;
+    public static final int ENTRY_COUNT = 13 + XlcustomItems.MELEE_CARDS.size() + XlcustomItems.BOW_CARDS.size();
 
     public static final ResourceLocation TAB_ID = ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "melee_tab");
 
@@ -92,6 +92,7 @@ public final class XlcustomCreativeTab {
                     put(output, XlcustomItems.STEEL_SLASH, "gilded_steel_slash");
 
                     put(output, XlcustomItems.KIKAKU_ICHIJIN, "kikaku_ichijin");
+                    for (var card : XlcustomItems.MELEE_CARDS) put(output, card, card.getId().getPath());
                     for (var card : XlcustomItems.BOW_CARDS) put(output, card, card.getId().getPath());
                 })
                 .build();
