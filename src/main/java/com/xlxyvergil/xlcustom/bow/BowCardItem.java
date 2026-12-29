@@ -41,8 +41,8 @@ public final class BowCardItem extends WeaponModItem {
         out.add(Component.translatable("tooltip.xlcustom.bow." + key, values).withStyle(ChatFormatting.WHITE));
     }
     /**
-     * Same data-driven channel as melee/XLCC stat cards: the card's JSON {@code xlvlib_attribute_modifiers}
-     * feeds XLVLib's native item attribute modifiers, which drive the workbench attribute panel,
+     * Data-driven attribute channel: the card's JSON {@code xlvlib_attribute_modifiers} feeds
+     * XLVLib's native item attribute modifiers, which drive the workbench attribute panel,
      * vanilla item tooltips and the holder's attributes in main hand. Dynamic values stay in the
      * separate JSON {@code xlvlib_dynamic_values} block and are interpreted by the bow callbacks.
      */
@@ -57,8 +57,8 @@ public final class BowCardItem extends WeaponModItem {
         ChatFormatting statColor = rarityColor(definition.rarityId().toString());
         DynamicCardValues.Result dyn = DynamicCardValues.resolve(definition.id());
         tooltip.add(Component.literal(""));
-        // Static attribute rows use XLVLib's attribute-modifier display path (attribute name + JSON display metadata),
-        // exactly like melee/XLCC data cards; only non-attribute dynamic lines use card-specific templates below.
+        // Static attribute rows use XLVLib's attribute-modifier display path (attribute name + JSON display metadata);
+        // only non-attribute dynamic lines use card-specific templates below.
         XlcustomStaticModifiers.appendStaticLines(definition.id(), fusion, tooltip);
         switch (id) {
             case "feathered_arrows" -> stat(tooltip, statColor, "damage", fmt(dyn.value("damage_bonus", fusion, 0.0D) * 100.0D));
