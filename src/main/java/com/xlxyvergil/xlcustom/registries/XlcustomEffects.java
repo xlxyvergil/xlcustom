@@ -43,9 +43,9 @@ public final class XlcustomEffects {
     }
 
     /**
-     * Binds attribute modifier templates before first application (common setup, and lazily from
-     * SteelSlash as a safe retry). The bow tempo template only needs the vanilla movement-speed
-     * attribute, so it is bound independently of the optional Fused Critical crit attribute.
+     * Binds attribute modifier templates before first application (common setup). The bow tempo
+     * template only needs the vanilla movement-speed attribute, so it is bound independently of the
+     * optional Fused Critical crit attribute.
      */
     public static synchronized boolean bind() {
         if (!bowBound) {
