@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 import java.util.Set;
 
@@ -53,6 +54,8 @@ public class Xlcustom {
 
         // ⑤ XLCustom 自有状态效果（镀层斩铁等）
         XlcustomEffects.EFFECTS.register(modEventBus);
+        // 通用设置阶段绑定属性修饰符模板：先于首次药水效果施加（弓爆头等数据触发直接使用 lib 施加）
+        modEventBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(XlcustomEffects::bind));
 
         // ⑥ 内容物品：8 个宿主
         XlcustomItems.ITEMS.register(modEventBus);

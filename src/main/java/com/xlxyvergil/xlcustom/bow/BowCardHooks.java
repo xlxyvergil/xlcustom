@@ -6,10 +6,12 @@ import java.util.UUID;
 import com.xlxyvergil.xlvlib.bow.BowContracts;
 import com.xlxyvergil.xlvlib.bow.BowEngine;
 import com.xlxyvergil.xlvlib.card.DynamicCardValues;
+import com.xlxyvergil.xlvlib.effect.TriggeredEffects;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantNbt;
 import com.xlxyvergil.xlvlib.weapon.WeaponMods;
 import com.xlxyvergil.xlvlib.weapon.api.InstalledWeaponMod;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
@@ -20,22 +22,31 @@ import net.minecraft.world.item.ItemStack;
  * Attribute-backed stats come from the item attribute modifiers (BowCardItem); dynamic values come
  * from each variant JSON's generic {@code xlvlib_dynamic_values} block and are carried in the
  * generic namespaced {@code extras} payload of the snapshot.
+ * Data-driven potion effects use XLVLib's generic {@code xlvlib_triggered_effects}: this mod
+ * registers the exclusive {@code xlcustom:bow_headshot} type, and the library's bow engine
+ * snapshots matching definitions at shot time and applies them on successful headshot hits.
  */
 public final class BowCardHooks {
+    /** Exclusive bow/crossbow headshot trigger type registered with XLVLib. */
+    public static final String BOW_HEADSHOT_TRIGGER = "xlcustom:bow_headshot";
+    /** Registered custom effect used by deft_tempo's triggered definition. */
+    public static final String BOW_DEFT_TEMPO_EFFECT = "xlcustom:bow_deft_tempo";
+
     private BowCardHooks() { }
 
     public static void register() {
+        TriggeredEffects.registerType(BOW_HEADSHOT_TRIGGER,
+                Component.translatable("triggered_effect.xlcustom.bow_headshot"));
+        BowEngine.registerHeadshotTriggerType(BOW_HEADSHOT_TRIGGER);
         BowEngine.addProvider(BowCardHooks::resolve);
         BowEngine.addDamageModifier(BowCardEffects::onDamage);
-        BowEngine.addHitCallback(BowCardEffects::onHit);
         BowEngine.addCritCallback(BowCardEffects::onCrit);
     }
 
     public static BowContracts.Snapshot resolve(ItemStack weapon, UUID shooter) {
         if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) return null;
         double damage = 0, extra = 0, crit = 0;
-        double distance = 0, broadheadMultiplier = 1.0D, spectral = 0, harmful = 0, tempo = 0;
-        int tempoTicks = 0;
+        double distance = 0, broadheadMultiplier = 1.0D, spectral = 0, harmful = 0;
         boolean broadhead = false, found = false;
         for (InstalledWeaponMod installed : WeaponMods.readInstalled(weapon)) {
             ItemStack card = installed.stack();
@@ -56,8 +67,6 @@ public final class BowCardHooks {
                 distance = threshold;
                 broadheadMultiplier = values.value("broadhead_multiplier", fusion, 1.8D);
             }
-            tempo += values.value("tempo_speed", fusion, 0.0D);
-            tempoTicks = Math.max(tempoTicks, (int) Math.round(values.value("tempo_ticks", fusion, 0.0D)));
         }
         if (!found) return null;
         Map<String, Double> extras = new LinkedHashMap<>();
@@ -67,10 +76,6 @@ public final class BowCardHooks {
         }
         if (spectral != 0.0D) extras.put(BowCardEffects.SPECTRAL_BONUS, spectral);
         if (harmful != 0.0D) extras.put(BowCardEffects.HARMFUL_BONUS, harmful);
-        if (tempo > 0.0D && tempoTicks > 0) {
-            extras.put(BowCardEffects.TEMPO_SPEED, tempo);
-            extras.put(BowCardEffects.TEMPO_TICKS, (double) tempoTicks);
-        }
         if (crit != 0.0D) extras.put(BowCardEffects.PRIMARY_CRIT_BONUS, crit);
         return new BowContracts.Snapshot(shooter, damage, 0, 0, extra, 0, 0, extras);
     }

@@ -7,12 +7,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** XLCustom 自有状态效果注册与属性模板绑定（仅使用 Fused Critical 核心属性）。 */
+/** XLCustom 自有状态效果注册与属性模板绑定。 */
 public final class XlcustomEffects {
 
     public static final DeferredRegister<MobEffect> EFFECTS =
@@ -21,14 +23,32 @@ public final class XlcustomEffects {
     public static final DeferredHolder<MobEffect, MobEffect> GILDED_STEEL_SLASH =
             EFFECTS.register("gilded_steel_slash", GildedSteelSlashEffect::new);
 
-    private static boolean bound;
+    /** 隐藏的灵快节拍移速增益：每层 +5% 移动速度，由 MobEffect amplifier 驱动。 */
+    public static final DeferredHolder<MobEffect, MobEffect> BOW_DEFT_TEMPO =
+            EFFECTS.register("bow_deft_tempo", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x8EE8A1) {});
+
+    public static final double BOW_TEMPO_SPEED_PER_STEP = 0.05D;
+    private static final ResourceLocation BOW_TEMPO_ID =
+            ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "bow_deft_tempo");
+
+    private static boolean bowBound;
+    private static boolean gildedBound;
 
     private XlcustomEffects() {
     }
 
-    /** 首次施加前绑定暴击伤害修饰符；核心属性未就绪时返回 false，下次触发再试。 */
-    public static boolean bind() {
-        if (bound) {
+    /**
+     * Binds attribute modifier templates before first application (common setup, and lazily from
+     * SteelSlash as a safe retry). The bow tempo template only needs the vanilla movement-speed
+     * attribute, so it is bound independently of the optional Fused Critical crit attribute.
+     */
+    public static synchronized boolean bind() {
+        if (!bowBound) {
+            BOW_DEFT_TEMPO.get().addAttributeModifier(Attributes.MOVEMENT_SPEED, BOW_TEMPO_ID,
+                    BOW_TEMPO_SPEED_PER_STEP, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            bowBound = true;
+        }
+        if (gildedBound) {
             return true;
         }
         Attribute attribute = BuiltInRegistries.ATTRIBUTE.get(ResourceLocation.fromNamespaceAndPath("fusedcritical", "crit_damage"));
@@ -38,7 +58,7 @@ public final class XlcustomEffects {
         Holder<Attribute> critDamage = BuiltInRegistries.ATTRIBUTE.wrapAsHolder(attribute);
         GILDED_STEEL_SLASH.get().addAttributeModifier(critDamage, ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "gilded_steel_slash"),
                 GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        bound = true;
+        gildedBound = true;
         return true;
     }
 }

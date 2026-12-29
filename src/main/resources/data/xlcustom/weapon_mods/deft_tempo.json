@@ -14,14 +14,17 @@
     "capacityPerLevel": 1
   },
   "xlvlib_attribute_modifiers": [],
-  "xlvlib_dynamic_values": {
-    "tempo_speed": {
-      "base": 0.05,
-      "per_rank": 0.05
-    },
-    "tempo_ticks": {
-      "base": 40,
-      "per_rank": 40
+  "xlvlib_dynamic_values": {},
+  "xlvlib_triggered_effects": [
+    {
+      "id": "xlcustom:deft_tempo_bow_headshot",
+      "type": "xlcustom:bow_headshot",
+      "effect": "xlcustom:bow_deft_tempo",
+      "baseLevel": 1,
+      "levelsPerRank": 1,
+      "params": {
+        "durationSeconds": 8
+      }
     }
-  }
+  ]
 }
