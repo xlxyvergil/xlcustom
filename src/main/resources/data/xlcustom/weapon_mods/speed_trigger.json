@@ -12,5 +12,21 @@
     "polarity": "madurai",
     "capacityCost": 4,
     "capacityPerLevel": 1
-  }
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlcustom:speed_trigger/draw_speed",
+      "key": "draw_speed",
+      "attribute": "xlvlib:bow_draw_speed",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.2,
+      "display": {
+        "color": "aqua",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {}
 }

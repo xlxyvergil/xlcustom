@@ -12,5 +12,12 @@
     "polarity": "naramon",
     "capacityCost": 4,
     "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "extra_arrows": {
+      "base": 0.2,
+      "per_rank": 0.2
+    }
   }
 }
