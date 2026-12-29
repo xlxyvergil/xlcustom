@@ -74,6 +74,61 @@
       "item": "xlcustom:critical_delay",
       "variant": "xlcustom:critical_delay",
       "weight": 2025
+    },
+    {
+      "item": "xlcustom:quickening",
+      "variant": "xlcustom:quickening",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:berserker_fury",
+      "variant": "xlcustom:berserker_fury",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:amalgam_organ_shatter",
+      "variant": "xlcustom:amalgam_organ_shatter",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:healing_return",
+      "variant": "xlcustom:healing_return",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:drifting_contact",
+      "variant": "xlcustom:drifting_contact",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:fury_prime",
+      "variant": "xlcustom:fury_prime",
+      "weight": 198
+    },
+    {
+      "item": "xlcustom:martial_fury",
+      "variant": "xlcustom:martial_fury",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:spoiled_strike",
+      "variant": "xlcustom:spoiled_strike",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:gladiator_vice",
+      "variant": "xlcustom:gladiator_vice",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:corrupt_charge",
+      "variant": "xlcustom:corrupt_charge",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:galvanized_reflex",
+      "variant": "xlcustom:galvanized_reflex",
+      "weight": 2025
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "xlvlib:shop_entry",
+  "item": "xlcustom:gladiator_rush",
+  "variant": "xlcustom:gladiator_rush",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

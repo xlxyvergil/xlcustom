@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "xlcustom:item/true_punishment",
+    "layer1": "xlcustom:item/border_common"
+  }
+}

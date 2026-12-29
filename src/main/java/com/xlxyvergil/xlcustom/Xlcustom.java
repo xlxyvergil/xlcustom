@@ -10,6 +10,7 @@ import com.xlxyvergil.xlvlib.weapon.WeaponModRules;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.items.MeleeEquipmentAdapter;
 import com.xlxyvergil.xlcustom.items.mods.WeaponModRestrictions;
+import com.xlxyvergil.xlcustom.melee.GladiatorSetBonus;
 import com.xlxyvergil.xlcustom.modding.XlcustomRivenPolarityNbt;
 import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
@@ -37,6 +38,7 @@ public class Xlcustom {
         // COMMON 配置（xlcustom-common.toml）
         XlcustomConfig.register(context);
         com.xlxyvergil.xlcustom.bow.BowCardHooks.register();
+        GladiatorSetBonus.register();
 
         // ① 资格规则：变体 → 武器类型准入（近战 + riven_general；命名空间隔离只认 xlcustom:）
         WeaponModRules.registerNamespacedRestrictionResolver(100, MODID, WeaponModRestrictions::find);

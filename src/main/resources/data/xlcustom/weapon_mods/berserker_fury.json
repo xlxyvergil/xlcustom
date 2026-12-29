@@ -1,0 +1,39 @@
+{
+  "series": "berserker_fury",
+  "translationKey": "item.xlcustom.berserker_fury",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/berserker_fury",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "kill_attack_speed": {
+      "base": 0.05833,
+      "per_rank": 0.05833
+    }
+  },
+  "xlvlib_stack_effects": [
+    {
+      "trigger": "melee_kill",
+      "effect": "xlcustom:berserker_fury",
+      "duration_seconds": 10,
+      "max_stacks": 2,
+      "per_rank": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

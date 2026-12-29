@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "xlcustom:item/berserker_fury",
+    "layer1": "xlcustom:item/border_rare"
+  }
+}

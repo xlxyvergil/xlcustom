@@ -1,0 +1,31 @@
+{
+  "series": "drifting_contact",
+  "translationKey": "item.xlcustom.drifting_contact",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/drifting_contact",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlcustom:drifting_contact/combo_duration",
+      "key": "combo_duration",
+      "attribute": "xlvlib:combo_duration",
+      "operation": "add_value",
+      "base": 2.5,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "gold",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ]
+}

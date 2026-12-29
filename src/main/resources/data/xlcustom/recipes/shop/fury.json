@@ -1,0 +1,7 @@
+{
+  "type": "xlvlib:shop_entry",
+  "item": "xlcustom:fury",
+  "variant": "xlcustom:fury",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

@@ -1,0 +1,38 @@
+{
+  "series": "galvanized_reflex",
+  "translationKey": "item.xlcustom.galvanized_reflex",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/galvanized_reflex",
+  "modelPredicateValue": 1,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_stack_effects": [
+    {
+      "trigger": "melee_kill",
+      "effect": "xlcustom:galvanized_reflex",
+      "duration_seconds": 20,
+      "max_stacks": 4,
+      "per_rank": [
+        2,
+        4,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        20
+      ]
+    }
+  ]
+}

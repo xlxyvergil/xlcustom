@@ -1,0 +1,7 @@
+{
+  "type": "xlvlib:shop_entry",
+  "item": "xlcustom:true_punishment",
+  "variant": "xlcustom:true_punishment",
+  "currency": "minecraft:netherite_scrap",
+  "price": 6
+}

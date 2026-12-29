@@ -37,7 +37,7 @@ public final class XlcustomCreativeTab {
     private static volatile boolean SAMPLE_CHECKED;
 
     /** 展示条目总数（裂罅样品 1 + 未揭秘 1 + 普通 4 + 稀有 1 + 史诗 4 + 镀层 1 + 裂罅 1 = 13）。 */
-    public static final int ENTRY_COUNT = 26;
+    public static final int ENTRY_COUNT = 13 + XlcustomItems.MELEE_CARDS.size() + XlcustomItems.BOW_CARDS.size();
 
     public static final ResourceLocation TAB_ID = new ResourceLocation(Xlcustom.MODID, "melee_tab");
 
@@ -99,6 +99,7 @@ public final class XlcustomCreativeTab {
 
                     // ---- 裂罅改装件 (1)
                     put(output, XlcustomItems.KIKAKU_ICHIJIN, "kikaku_ichijin");
+                    for (var card : XlcustomItems.MELEE_CARDS) put(output, card, card.getId().getPath());
                     for (var card : XlcustomItems.BOW_CARDS) put(output, card, card.getId().getPath());
                 })
                 .build();

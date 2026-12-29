@@ -51,6 +51,20 @@ public final class XlcustomItems {
     public static final RegistryObject<Item> SWORD_WIND = register("sword_wind", () -> new XlcustomDataCardItem(props(), "sword_wind", "sword_wind_prime"));
     public static final RegistryObject<Item> KIKAKU_ICHIJIN = register("kikaku_ichijin", () -> new KikakuIchijin(props()));
 
+    public static final List<RegistryObject<Item>> MELEE_CARDS = registerMeleeCards();
+
+    private static List<RegistryObject<Item>> registerMeleeCards() {
+        List<RegistryObject<Item>> cards = new ArrayList<>();
+        for (String id : List.of("quickening",
+                "berserker_fury", "amalgam_organ_shatter", "blood_rush", "steel_slash_expert", "body_count",
+                "healing_return", "drifting_contact", "fury", "fury_prime", "martial_fury", "true_punishment",
+                "dismemberment_expert", "spoiled_strike", "gladiator_might", "gladiator_rush", "gladiator_vice",
+                "melee_elementalist", "corrupt_charge", "galvanized_reflex")) {
+            cards.add(register(id, () -> new com.xlxyvergil.xlcustom.card.MeleeCardItem(props(), id)));
+        }
+        return List.copyOf(cards);
+    }
+
     public static final List<RegistryObject<Item>> BOW_CARDS = registerBowCards();
 
     private static List<RegistryObject<Item>> registerBowCards() {
