@@ -56,9 +56,9 @@ public final class XlcustomItems {
     private static List<RegistryObject<Item>> registerMeleeCards() {
         List<RegistryObject<Item>> cards = new ArrayList<>();
         for (String id : List.of("quickening",
-                "berserker_fury", "amalgam_organ_shatter", "blood_rush", "steel_slash_expert", "body_count",
+                "berserker_fury", "amalgam_organ_shatter", "blood_rush", "body_count",
                 "healing_return", "drifting_contact", "fury", "fury_prime", "martial_fury", "true_punishment",
-                "dismemberment_expert", "spoiled_strike", "gladiator_might", "gladiator_rush", "gladiator_vice",
+                "spoiled_strike", "gladiator_might", "gladiator_rush", "gladiator_vice",
                 "melee_elementalist", "corrupt_charge", "galvanized_reflex")) {
             cards.add(register(id, () -> new com.xlxyvergil.xlcustom.card.MeleeCardItem(props(), id)));
         }
