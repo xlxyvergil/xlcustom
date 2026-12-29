@@ -1,4 +1,6 @@
 {
+  "effect.xlcustom.bow_deft_tempo": "Bow Deft Tempo",
+  "effect.xlcustom.bow_deft_tempo.description": "Increases movement speed by 5% per level while active.",
   "effect.xlcustom.gilded_steel_slash": "Gilded Steel Slash",
   "effect.xlcustom.gilded_steel_slash.description": "Increases critical hit damage by 2.5% per level.",
   "item.xlcustom.condition_overload": "§6Condition Overload",
@@ -46,16 +48,13 @@
   "item.xlcustom.rifle_elementalist": "§bBow Elementalist",
   "item.xlcustom.deft_tempo": "§6Deft Tempo",
   "item.xlcustom.target_acquired": "§6Target Acquired",
-  "tooltip.xlcustom.bow.draw": "+%1$s%% Draw / Charge Speed",
-  "tooltip.xlcustom.bow.projectile_speed": "+%1$s%% Projectile Speed",
   "tooltip.xlcustom.bow.damage": "%1$s%% Damage",
-  "tooltip.xlcustom.bow.pierce": "+%1$s entity piercing (sum fractions, then floor; not blocks)",
   "tooltip.xlcustom.bow.broadhead": "+80%% damage when the attacker is at least %1$s blocks from the target",
   "tooltip.xlcustom.bow.extra_arrows": "+%1$s%% extra-arrow chance",
   "tooltip.xlcustom.bow.spectral": "+%1$s%% damage while invisible",
-  "tooltip.xlcustom.bow.headshot": "+%1$s%% Headshot Damage",
   "tooltip.xlcustom.bow.headshot_crit": "On Headshot: additional Crit Chance equal to Base Crit Chance × %1$s%%",
   "tooltip.xlcustom.bow.harmful": "+%1$s%% damage per active harmful effect type",
   "tooltip.xlcustom.bow.tempo": "On Headshot: +%1$s%% movement speed for %2$s seconds",
-  "tooltip.xlcustom.bow.weakspot_damage": "+%1$s%% Weak Point Damage"
+  "tooltip.xlcustom.triggered_effect.invalid": "Invalid triggered effect data; effects disabled.",
+  "triggered_effect.xlcustom.bow_headshot": "Bow Headshot"
 }

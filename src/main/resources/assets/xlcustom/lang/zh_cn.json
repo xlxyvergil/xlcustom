@@ -1,4 +1,6 @@
 {
+  "effect.xlcustom.bow_deft_tempo": "弓·灵快节拍",
+  "effect.xlcustom.bow_deft_tempo.description": "生效期间每级使移动速度提高 5%。",
   "effect.xlcustom.gilded_steel_slash": "镀层斩铁",
   "effect.xlcustom.gilded_steel_slash.description": "每级使暴击伤害提高 2.5%。",
   "item.xlcustom.condition_overload": "§6异况超量",
@@ -46,16 +48,13 @@
   "item.xlcustom.rifle_elementalist": "§b弓弩元素师",
   "item.xlcustom.deft_tempo": "§6灵快节拍",
   "item.xlcustom.target_acquired": "§6锁定目标",
-  "tooltip.xlcustom.bow.draw": "+%1$s%% 拉弓 / 装填速度",
-  "tooltip.xlcustom.bow.projectile_speed": "+%1$s%% 投射物速度",
   "tooltip.xlcustom.bow.damage": "%1$s%% 伤害",
-  "tooltip.xlcustom.bow.pierce": "+%1$s 实体穿透（小数相加后取整，不穿透方块）",
   "tooltip.xlcustom.bow.broadhead": "命中时攻击者与目标相距至少 %1$s 格：伤害 +80%%",
   "tooltip.xlcustom.bow.extra_arrows": "+%1$s%% 额外箭矢概率",
   "tooltip.xlcustom.bow.spectral": "隐身时伤害 +%1$s%%",
-  "tooltip.xlcustom.bow.headshot": "+%1$s%% 爆头伤害",
   "tooltip.xlcustom.bow.headshot_crit": "爆头时，暴击率额外增加：基础暴击率 × %1$s%%",
   "tooltip.xlcustom.bow.harmful": "每有一种当前负面效果，伤害 +%1$s%%",
   "tooltip.xlcustom.bow.tempo": "造成爆头后：+%1$s%% 移动力加成，持续 %2$s 秒",
-  "tooltip.xlcustom.bow.weakspot_damage": "+%1$s%% 弱点伤害"
+  "tooltip.xlcustom.triggered_effect.invalid": "触发效果数据无效；效果已停用。",
+  "triggered_effect.xlcustom.bow_headshot": "弓爆头"
 }

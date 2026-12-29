@@ -15,6 +15,7 @@ import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.util.Set;
@@ -57,6 +58,8 @@ public class Xlcustom {
 
         // ⑤ XLCustom 自有状态效果（镀层斩铁等）
         XlcustomEffects.EFFECTS.register(context.getModEventBus());
+        // 通用设置阶段绑定属性修饰符模板：先于首次药水效果施加（弓爆头等数据触发直接使用 lib 施加）
+        context.getModEventBus().addListener((FMLCommonSetupEvent event) -> event.enqueueWork(XlcustomEffects::bind));
 
         // ⑥ 内容物品：8 个宿主（4 数据卡宿主 + 3 特殊宿主 + 裂罅宿主）
         XlcustomItems.ITEMS.register(context.getModEventBus());

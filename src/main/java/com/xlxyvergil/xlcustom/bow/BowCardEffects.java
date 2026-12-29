@@ -12,8 +12,6 @@ public final class BowCardEffects {
     public static final String BROADHEAD_MULTIPLIER = "xlcustom:broadhead_multiplier";
     public static final String SPECTRAL_BONUS = "xlcustom:spectral_bonus";
     public static final String HARMFUL_BONUS = "xlcustom:harmful_bonus";
-    public static final String TEMPO_SPEED = "xlcustom:tempo_speed";
-    public static final String TEMPO_TICKS = "xlcustom:tempo_ticks";
     public static final String PRIMARY_CRIT_BONUS = "xlcustom:primary_crit_bonus";
 
     private BowCardEffects() { }
@@ -36,14 +34,6 @@ public final class BowCardEffects {
             result *= broadheadMultiplier;
         }
         return result;
-    }
-
-    /** Deft Tempo: matching headshot grants the snapped movement-speed buff to the actual shooter. */
-    public static void onHit(BowContracts.Snapshot snapshot, BowContracts.Hit hit, LivingEntity shooter) {
-        if (shooter == null || !hit.headshot() || shooter.level().isClientSide) return;
-        double speed = snapshot.extra(TEMPO_SPEED, 0.0D);
-        int ticks = (int) Math.round(snapshot.extra(TEMPO_TICKS, 0.0D));
-        if (speed > 0.0D && ticks > 0) XlcustomTempo.apply(shooter, speed, ticks);
     }
 
     /** Primary Acuity: add baseCritChance * snapped bonus on a matching headshot. */

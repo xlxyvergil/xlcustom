@@ -3,8 +3,8 @@ package com.xlxyvergil.xlcustom.bow;
 import java.math.BigDecimal;
 import java.util.List;
 import javax.annotation.Nullable;
-import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
 import com.xlxyvergil.xlvlib.card.DynamicCardValues;
+import com.xlxyvergil.xlvlib.effect.TriggeredEffects;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
@@ -12,6 +12,7 @@ import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
+import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -39,12 +40,8 @@ public final class BowCardItem extends WeaponModItem {
     private static void effect(List<Component> out, String key, Object... values) {
         out.add(Component.translatable("tooltip.xlcustom.bow." + key, values).withStyle(ChatFormatting.WHITE));
     }
-    private static double amount(StaticAttributeModifiers.Result result, String key) {
-        StaticAttributeModifiers.Resolved resolved = result.find(key);
-        return resolved == null ? 0.0D : resolved.amount();
-    }
     /**
-     * Same data-driven channel as melee stat cards: the card's JSON {@code xlvlib_attribute_modifiers}
+     * Same data-driven channel as melee/XLCC stat cards: the card's JSON {@code xlvlib_attribute_modifiers}
      * feeds XLVLib's native item attribute modifiers, which drive the workbench attribute panel,
      * vanilla item tooltips and the holder's attributes in main hand. Dynamic values stay in the
      * separate JSON {@code xlvlib_dynamic_values} block and are interpreted by the bow callbacks.
@@ -58,25 +55,39 @@ public final class BowCardItem extends WeaponModItem {
             List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         FusionData fusion = FusionData.from(stack);
         ChatFormatting statColor = rarityColor(definition.rarityId().toString());
-        StaticAttributeModifiers.Result attrs = StaticAttributeModifiers.resolve(definition.id(), fusion);
         DynamicCardValues.Result dyn = DynamicCardValues.resolve(definition.id());
         tooltip.add(Component.literal(""));
+        // Static attribute rows use XLVLib's attribute-modifier display path (attribute name + JSON display metadata),
+        // exactly like melee/XLCC data cards; only non-attribute dynamic lines use card-specific templates below.
+        XlcustomStaticModifiers.appendStaticLines(definition.id(), fusion, tooltip);
         switch (id) {
-            case "vigilante_fervor" -> stat(tooltip, statColor, "draw", fmt(amount(attrs, "draw_speed") * 100.0D));
-            case "shred" -> { stat(tooltip, statColor, "draw", fmt(amount(attrs, "draw_speed") * 100.0D)); stat(tooltip, statColor, "pierce", fmt(amount(attrs, "pierce"))); }
-            case "speed_trigger" -> stat(tooltip, statColor, "draw", fmt(amount(attrs, "draw_speed") * 100.0D));
-            case "feathered_arrows" -> { stat(tooltip, statColor, "projectile_speed", fmt(amount(attrs, "projectile_speed") * 100.0D)); stat(tooltip, statColor, "damage", fmt(dyn.value("damage_bonus", fusion, 0.0D) * 100.0D)); }
+            case "feathered_arrows" -> stat(tooltip, statColor, "damage", fmt(dyn.value("damage_bonus", fusion, 0.0D) * 100.0D));
             case "spring_loaded_broadhead" -> effect(tooltip, "broadhead", fmt(dyn.value("broadhead_distance", fusion, 0.0D)));
             case "vigilante_armaments" -> stat(tooltip, statColor, "extra_arrows", fmt(dyn.value("extra_arrows", fusion, 0.0D) * 100.0D));
-            case "vigilante_offense" -> stat(tooltip, statColor, "pierce", fmt(amount(attrs, "pierce")));
-            case "semi_rifle_cannonade" -> { stat(tooltip, statColor, "damage", fmt(dyn.value("damage_bonus", fusion, 0.0D) * 100.0D)); stat(tooltip, statColor, "pierce", fmt(amount(attrs, "pierce"))); }
+            case "semi_rifle_cannonade" -> stat(tooltip, statColor, "damage", fmt(dyn.value("damage_bonus", fusion, 0.0D) * 100.0D));
             case "spectral_serration" -> effect(tooltip, "spectral", fmt(dyn.value("spectral_bonus", fusion, 0.0D) * 100.0D));
-            case "primary_acuity" -> { int v = (int) Math.round(amount(attrs, "headshot_damage") * 100.0D); int crit = (int) Math.round(dyn.value("primary_crit_bonus", fusion, 0.0D) * 100.0D); stat(tooltip, statColor, "weakspot_damage", v); effect(tooltip, "headshot_crit", crit); }
-            case "rifle_elementalist" -> { effect(tooltip, "harmful", fmt(dyn.value("harmful_bonus", fusion, 0.0D) * 100.0D)); stat(tooltip, statColor, "pierce", fmt(amount(attrs, "pierce"))); }
-            case "deft_tempo" -> effect(tooltip, "tempo", fmt(dyn.value("tempo_speed", fusion, 0.0D) * 100.0D), fmt(dyn.value("tempo_ticks", fusion, 0.0D) / 20.0D));
-            case "target_acquired" -> stat(tooltip, statColor, "headshot", (int) Math.round(amount(attrs, "headshot_damage") * 100.0D));
+            case "primary_acuity" -> { int crit = (int) Math.round(dyn.value("primary_crit_bonus", fusion, 0.0D) * 100.0D); effect(tooltip, "headshot_crit", crit); }
+            case "rifle_elementalist" -> effect(tooltip, "harmful", fmt(dyn.value("harmful_bonus", fusion, 0.0D) * 100.0D));
+            case "deft_tempo" -> appendDeftTempoTooltip(definition, fusion, tooltip);
             default -> { }
         }
         tooltip.add(Component.literal(""));
+    }
+
+    /** Deft Tempo: level and fixed duration both come from the card's triggered-effect definition. */
+    private static void appendDeftTempoTooltip(ItemVariantDefinition definition, FusionData fusion, List<Component> tooltip) {
+        TriggeredEffects.Parsed parsed = TriggeredEffects.resolve(definition.id());
+        if (parsed.status() == TriggeredEffects.Status.INVALID) {
+            tooltip.add(Component.translatable("tooltip.xlcustom.triggered_effect.invalid").withStyle(ChatFormatting.RED));
+            return;
+        }
+        for (TriggeredEffects.Definition entry : parsed.definitions()) {
+            if (!entry.typeId().equals(BowCardHooks.BOW_HEADSHOT_TRIGGER)
+                    || !entry.effectId().toString().equals(BowCardHooks.BOW_DEFT_TEMPO_EFFECT)) continue;
+            int level = TriggeredEffects.displayLevel(entry, fusion.level());
+            double speedPercent = XlcustomEffects.BOW_TEMPO_SPEED_PER_STEP * level * 100.0D;
+            effect(tooltip, "tempo", fmt(speedPercent), fmt(entry.durationSeconds()));
+            return;
+        }
     }
 }
