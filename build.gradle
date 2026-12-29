@@ -47,8 +47,11 @@ repositories {
 }
 
 apply from: 'gradle/xlvlib.gradle'
+apply from: 'gradle/fusedcrit.gradle'
 
 dependencies {
+    // Fused Critical Core：开发运行期自动追踪最新已审核正式版；不下发到产物，正式环境仍由 XLVLib 内嵌。
+    runtimeOnly fg.deobf("curse.maven:fused-critical-1859610:${project.ext.resolveFusedCritFileId()}")
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // XLVLib：本模组唯一必需库（提供改装引擎、裂罅引擎、槽组、商店/工作台）。
