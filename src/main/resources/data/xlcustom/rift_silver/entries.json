@@ -64,6 +64,16 @@
       "item": "xlcustom:target_acquired",
       "variant": "xlcustom:target_acquired",
       "weight": 2025
+    },
+    {
+      "item": "xlcustom:weakness_sense",
+      "variant": "xlcustom:weakness_sense",
+      "weight": 2025
+    },
+    {
+      "item": "xlcustom:critical_delay",
+      "variant": "xlcustom:critical_delay",
+      "weight": 2025
     }
   ]
 }

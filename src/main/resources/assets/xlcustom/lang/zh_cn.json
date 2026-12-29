@@ -56,5 +56,7 @@
   "tooltip.xlcustom.bow.harmful": "每有一种当前负面效果，伤害 +%1$s%%",
   "tooltip.xlcustom.bow.tempo": "造成爆头后：+%1$s%% 移动力加成，持续 %2$s 秒",
   "tooltip.xlcustom.triggered_effect.invalid": "触发效果数据无效；效果已停用。",
-  "triggered_effect.xlcustom.bow_headshot": "弓爆头"
+  "triggered_effect.xlcustom.bow_headshot": "弓爆头",
+  "item.xlcustom.weakness_sense": "§6弱点感应",
+  "item.xlcustom.critical_delay": "§6关键延迟"
 }
