@@ -17,22 +17,23 @@
   "xlvlib_stack_effects": [
     {
       "trigger": "melee_kill",
-      "effect": "xlcustom:galvanized_reflex",
-      "duration_seconds": 20,
+      "effects_by_rank": {
+        "0": "xlcustom:galvanized_reflex_r0",
+        "1": "xlcustom:galvanized_reflex_r1",
+        "2": "xlcustom:galvanized_reflex_r2",
+        "3": "xlcustom:galvanized_reflex_r3",
+        "4": "xlcustom:galvanized_reflex_r4",
+        "5": "xlcustom:galvanized_reflex_r5",
+        "6": "xlcustom:galvanized_reflex_r6",
+        "7": "xlcustom:galvanized_reflex_r7",
+        "8": "xlcustom:galvanized_reflex_r8",
+        "9": "xlcustom:galvanized_reflex_r9",
+        "10": "xlcustom:galvanized_reflex_r10"
+      },
       "max_stacks": 4,
-      "per_rank": [
-        2,
-        4,
-        6,
-        7,
-        9,
-        11,
-        13,
-        15,
-        17,
-        19,
-        20
-      ]
+      "duration_seconds": 20,
+      "hidden": false,
+      "legacy_effects": ["xlcustom:galvanized_reflex"]
     }
   ]
 }

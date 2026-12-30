@@ -23,17 +23,18 @@
   "xlvlib_stack_effects": [
     {
       "trigger": "melee_kill",
-      "effect": "xlcustom:berserker_fury",
-      "duration_seconds": 10,
+      "effects_by_rank": {
+        "0": "xlcustom:berserker_fury_r0",
+        "1": "xlcustom:berserker_fury_r1",
+        "2": "xlcustom:berserker_fury_r2",
+        "3": "xlcustom:berserker_fury_r3",
+        "4": "xlcustom:berserker_fury_r4",
+        "5": "xlcustom:berserker_fury_r5"
+      },
       "max_stacks": 2,
-      "per_rank": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
+      "duration_seconds": 10,
+      "hidden": false,
+      "legacy_effects": ["xlcustom:berserker_fury"]
     }
   ]
 }

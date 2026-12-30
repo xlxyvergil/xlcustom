@@ -19,6 +19,10 @@ public final class XlcustomEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Xlcustom.MODID);
 
+    static {
+        RankStackEffects.register(EFFECTS);
+    }
+
     public static final RegistryObject<MobEffect> GILDED_STEEL_SLASH =
             EFFECTS.register("gilded_steel_slash", GildedSteelSlashEffect::new);
 
@@ -58,7 +62,7 @@ public final class XlcustomEffects {
             bowBound = true;
         }
         if (gildedBound) {
-            return true;
+            return RankStackEffects.bind();
         }
         Attribute critDamage = ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation("fusedcritical", "crit_damage"));
         if (critDamage == null) {
@@ -67,6 +71,6 @@ public final class XlcustomEffects {
         GILDED_STEEL_SLASH.get().addAttributeModifier(critDamage, GildedSteelSlashEffect.MODIFIER_UUID,
                 GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL, AttributeModifier.Operation.MULTIPLY_BASE);
         gildedBound = true;
-        return true;
+        return RankStackEffects.bind();
     }
 }
