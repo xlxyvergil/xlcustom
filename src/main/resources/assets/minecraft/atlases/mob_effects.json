@@ -2,143 +2,148 @@
   "sources": [
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r0"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r1"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r2"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r3"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r4"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r5"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r6"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r7"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r8"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r9"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/gilded_steel_slash",
-      "sprite": "xlcustom:gilded_steel_slash_r10"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r0"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r1"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r2"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r3"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r4"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/berserker_fury",
+      "resource": "xlcustom:item/berserker_fury",
       "sprite": "xlcustom:berserker_fury_r5"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/deft_tempo",
+      "sprite": "xlcustom:bow_deft_tempo"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r0"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r1"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
+      "sprite": "xlcustom:galvanized_reflex_r10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r2"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r3"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r4"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r5"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r6"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r7"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r8"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
+      "resource": "xlcustom:item/galvanized_reflex",
       "sprite": "xlcustom:galvanized_reflex_r9"
     },
     {
       "type": "minecraft:single",
-      "resource": "xlcustom:mob_effect/galvanized_reflex",
-      "sprite": "xlcustom:galvanized_reflex_r10"
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "xlcustom:item/gilded_steel_slash",
+      "sprite": "xlcustom:gilded_steel_slash_r9"
     }
   ]
 }
