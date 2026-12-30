@@ -33,8 +33,7 @@
       },
       "max_stacks": 2,
       "duration_seconds": 10,
-      "hidden": false,
-      "legacy_effects": ["xlcustom:berserker_fury"]
+      "hidden": false
     }
   ]
 }
