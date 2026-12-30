@@ -2,6 +2,24 @@
 
 每个版本对应一个 `## v<mod_version>-<minecraft_version>` 小节，GitHub Release 与 CurseForge 更新说明均从这里读取。
 
+## v0.1.2-1.21.1
+
+### 中文
+
+适用于 NeoForge 1.21.1 (Java 21)。建议搭配 XLVLib 0.5.4。
+
+- 新增弓弩改装卡，包括「弱点感应」和「关键延迟」，并扩充裂罅碎银掉落池。弓弩卡的属性、动态数值及「灵快节拍」触发效果改用 JSON 配置。
+- 新增近战改装卡和角斗士套装加成，接入 XLVLib 连击系统。移除专家暴击卡。
+- 「镀层斩铁」击杀后叠加暴击伤害，单层加成取决于卡牌强化等级。更新卡牌贴图，增益图标与触发卡牌一致，卡牌按 XLVLib 稀有度顺序排列。
+
+### English
+
+For NeoForge 1.21.1 (Java 21). Recommended with XLVLib 0.5.4.
+
+- Added bow and crossbow mods, including Weakness Sense and Critical Delay, and expanded Rift Silver drops. Bow attributes, dynamic values and the Deft Tempo trigger are now configured in JSON.
+- Added melee mods and a Gladiator set bonus that works with the XLVLib combo system. Removed the expert critical-hit cards.
+- Gilded Steel Slash stacks critical damage on kills, with the bonus per stack determined by card rank. Updated card textures, matched buff icons to their source cards and adopted XLVLib rarity ordering.
+
 ## v0.1.1-1.21.1
 
 ### 中文
