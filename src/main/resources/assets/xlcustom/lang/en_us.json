@@ -1,8 +1,6 @@
 {
   "effect.xlcustom.bow_deft_tempo": "Bow Deft Tempo",
   "effect.xlcustom.bow_deft_tempo.description": "Increases movement speed by 5% per level while active.",
-  "effect.xlcustom.gilded_steel_slash": "Gilded Steel Slash",
-  "effect.xlcustom.gilded_steel_slash.description": "Increases critical hit damage by 2.5% per level.",
   "item.xlcustom.condition_overload": "§6Condition Overload",
   "item.xlcustom.condition_overload.effect": "Melee: %1$s%% damage per harmful effect type on target (multiplicative)",
   "item.xlcustom.dismemberment": "§9Dismemberment",
@@ -85,8 +83,6 @@
   "item.xlcustom.melee_elementalist": "§bMelee Elementalist",
   "item.xlcustom.corrupt_charge": "§6Corrupt Charge",
   "item.xlcustom.galvanized_reflex": "§6Galvanized Reflex",
-  "effect.xlcustom.berserker_fury": "Berserker Fury",
-  "effect.xlcustom.galvanized_reflex": "Galvanized Reflex",
   "effect.xlcustom.berserker_fury_r0": "Berserker Fury (Rank 0)",
   "effect.xlcustom.berserker_fury_r1": "Berserker Fury (Rank 1)",
   "effect.xlcustom.berserker_fury_r2": "Berserker Fury (Rank 2)",

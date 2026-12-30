@@ -52,14 +52,14 @@ public final class MeleeCardItem extends XlcustomDataCardItem {
         return number(a.get(rank));
     }
     private static void appendStackLine(List<Component> out, String key, JsonObject raw, FusionData fusion,
-                                        String legacyEffectId, boolean percent) {
+                                        String familyEffectId, boolean percent) {
         int rank = fusion.level();
         try {
             StackEffectDefinitions.Definition match = null;
             for (StackEffectDefinitions.Definition candidate
                     : StackEffectDefinitions.parse(raw, fusion.maxLevel(), STACK_TRIGGERS::contains)) {
-                if (candidate.legacyEffects().contains(legacyEffectId)
-                        || candidate.effectsByRank().containsValue(legacyEffectId)) {
+                if (candidate.effectsByRank().values().stream()
+                        .anyMatch(value -> value.startsWith(familyEffectId + "_r"))) {
                     match = candidate;
                     break;
                 }

@@ -1,8 +1,6 @@
 {
   "effect.xlcustom.bow_deft_tempo": "弓·灵快节拍",
   "effect.xlcustom.bow_deft_tempo.description": "生效期间每级使移动速度提高 5%。",
-  "effect.xlcustom.gilded_steel_slash": "镀层斩铁",
-  "effect.xlcustom.gilded_steel_slash.description": "每级使暴击伤害提高 2.5%。",
   "item.xlcustom.condition_overload": "§6异况超量",
   "item.xlcustom.condition_overload.effect": "近战时，目标每负面效果种数%1$s%%伤害（乘算）",
   "item.xlcustom.dismemberment": "§9肢解",
@@ -85,8 +83,6 @@
   "item.xlcustom.melee_elementalist": "§b近战元素师",
   "item.xlcustom.corrupt_charge": "§6邪恶蓄力",
   "item.xlcustom.galvanized_reflex": "§6镀层 增幅线圈",
-  "effect.xlcustom.berserker_fury": "嗜血 狂暴",
-  "effect.xlcustom.galvanized_reflex": "镀层 增幅线圈",
   "effect.xlcustom.berserker_fury_r0": "嗜血 狂暴（等级 0）",
   "effect.xlcustom.berserker_fury_r1": "嗜血 狂暴（等级 1）",
   "effect.xlcustom.berserker_fury_r2": "嗜血 狂暴（等级 2）",

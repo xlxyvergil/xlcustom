@@ -113,8 +113,8 @@ public class SteelSlash extends WeaponModItem {
             StackEffectDefinitions.Definition match = null;
             for (StackEffectDefinitions.Definition candidate
                     : StackEffectDefinitions.parse(raw, fusion.maxLevel(), STACK_TRIGGERS::contains)) {
-                if (candidate.legacyEffects().contains(GILDED_STACK_EFFECT)
-                        || candidate.effectsByRank().containsValue(GILDED_STACK_EFFECT)) {
+                if (candidate.effectsByRank().values().stream()
+                        .anyMatch(value -> value.startsWith(GILDED_STACK_EFFECT + "_r"))) {
                     match = candidate;
                     break;
                 }
