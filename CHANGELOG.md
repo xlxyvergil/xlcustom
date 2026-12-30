@@ -6,7 +6,7 @@
 
 ### 中文
 
-适用于 NeoForge 1.21.1 (Java 21)。建议搭配 XLVLib 0.5.4。
+适用于 NeoForge 1.21.1 (Java 21)。建议搭配 XLVLib 0.5.3。
 
 - 新增弓弩改装卡，包括「弱点感应」和「关键延迟」，并扩充裂罅碎银掉落池。弓弩卡的属性、动态数值及「灵快节拍」触发效果改用 JSON 配置。
 - 新增近战改装卡和角斗士套装加成，接入 XLVLib 连击系统。移除专家暴击卡。
@@ -14,7 +14,7 @@
 
 ### English
 
-For NeoForge 1.21.1 (Java 21). Recommended with XLVLib 0.5.4.
+For NeoForge 1.21.1 (Java 21). Recommended with XLVLib 0.5.3.
 
 - Added bow and crossbow mods, including Weakness Sense and Critical Delay, and expanded Rift Silver drops. Bow attributes, dynamic values and the Deft Tempo trigger are now configured in JSON.
 - Added melee mods and a Gladiator set bonus that works with the XLVLib combo system. Removed the expert critical-hit cards.
