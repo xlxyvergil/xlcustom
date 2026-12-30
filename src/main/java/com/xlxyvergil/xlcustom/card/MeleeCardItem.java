@@ -3,7 +3,9 @@ package com.xlxyvergil.xlcustom.card;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.xlxyvergil.xlcustom.registries.RankStackEffects;
 import com.xlxyvergil.xlvlib.card.DynamicCardValues;
+import com.xlxyvergil.xlvlib.effect.StackEffectDefinitions;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
@@ -20,9 +22,12 @@ import javax.annotation.Nullable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.Set;
 
 /** Data-backed melee card; the static modifiers remain in the common card host. */
 public final class MeleeCardItem extends XlcustomDataCardItem {
+    private static final Set<String> STACK_TRIGGERS = Set.of("owner_kill", "melee_kill", "owner_hurt", "melee_hurt",
+            "on_headshot", "on_gun_kill", "on_headshot_kill");
     private final String id;
     public MeleeCardItem(Item.Properties props, String id) { super(props, id); this.id = id; }
     private static String fmt(double value) { return BigDecimal.valueOf(value).setScale(1, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString(); }
@@ -46,14 +51,37 @@ public final class MeleeCardItem extends XlcustomDataCardItem {
         for (JsonElement e : a) if (!e.isJsonPrimitive() || !e.getAsJsonPrimitive().isNumber() || !Double.isFinite(e.getAsDouble()) || e.getAsDouble() < 0) return 0;
         return number(a.get(rank));
     }
-    private static JsonObject stackEffect(JsonObject raw, String effectId) {
-        if (raw == null || !raw.has("xlvlib_stack_effects") || !raw.get("xlvlib_stack_effects").isJsonArray()) return null;
-        for (JsonElement e : raw.getAsJsonArray("xlvlib_stack_effects")) {
-            if (e == null || !e.isJsonObject()) continue;
-            JsonObject o = e.getAsJsonObject();
-            if (o.has("effect") && o.get("effect").isJsonPrimitive() && effectId.equals(o.get("effect").getAsString())) return o;
+    private static void appendStackLine(List<Component> out, String key, JsonObject raw, FusionData fusion,
+                                        String legacyEffectId, boolean percent) {
+        int rank = fusion.level();
+        try {
+            StackEffectDefinitions.Definition match = null;
+            for (StackEffectDefinitions.Definition candidate
+                    : StackEffectDefinitions.parse(raw, fusion.maxLevel(), STACK_TRIGGERS::contains)) {
+                if (candidate.legacyEffects().contains(legacyEffectId)
+                        || candidate.effectsByRank().containsValue(legacyEffectId)) {
+                    match = candidate;
+                    break;
+                }
+            }
+            if (match == null || rank < 0 || rank >= match.effectsByRank().size()) {
+                invalidStack(out);
+                return;
+            }
+            Double perLayer = RankStackEffects.perLayerValue(match.effectsByRank().get(rank));
+            int seconds = match.durationTicks() / 20;
+            if (perLayer == null || perLayer <= 0 || match.durationTicks() % 20 != 0 || seconds <= 0) {
+                invalidStack(out);
+                return;
+            }
+            double value = percent ? perLayer * 100.0D : perLayer;
+            line(out, key, fmt(value), fmt(seconds), fmt(match.maxStacks()));
+        } catch (IllegalArgumentException ex) {
+            invalidStack(out);
         }
-        return null;
+    }
+    private static void invalidStack(List<Component> out) {
+        out.add(Component.translatable("tooltip.xlcustom.triggered_effect.invalid").withStyle(ChatFormatting.RED));
     }
     @Override protected void onHurt(OwnerHurtContext ctx) {
         if (ctx.amount() <= 0 || !(ctx.attacker() instanceof Player) || !com.xlxyvergil.xlvlib.util.GunTypeChecker.isHoldingMeleeWeapon(ctx.attacker())
@@ -80,8 +108,8 @@ public final class MeleeCardItem extends XlcustomDataCardItem {
         switch (id) {
             case "quickening", "true_punishment" -> line(out, "extra_combo", fmt(field(combo, "extra_combo_chance") * (fusion.level() + 1) * 100));
             case "blood_rush" -> line(out, "combo_crit", fmt(rankValue(combo, "crit_chance_per_multiplier", fusion) * 100));
-            case "galvanized_reflex" -> { JsonObject kill = stackEffect(raw, "xlcustom:galvanized_reflex"); line(out, "kill_combo", fmt(rankValue(kill, "per_rank", fusion)), fmt(field(kill, "duration_seconds")), fmt(field(kill, "max_stacks"))); }
-            case "berserker_fury" -> line(out, "kill_speed", fmt(dynamic.value("kill_attack_speed", fusion, 0) * 100), "10", "2");
+            case "galvanized_reflex" -> appendStackLine(out, "kill_combo", raw, fusion, "xlcustom:galvanized_reflex", false);
+            case "berserker_fury" -> appendStackLine(out, "kill_speed", raw, fusion, "xlcustom:berserker_fury", true);
             case "healing_return" -> line(out, "heal", fmt(dynamic.value("heal_per_harmful", fusion, 0)));
             case "melee_elementalist" -> line(out, "harmful", fmt(dynamic.value("harmful_damage", fusion, 0) * 100));
             default -> { }

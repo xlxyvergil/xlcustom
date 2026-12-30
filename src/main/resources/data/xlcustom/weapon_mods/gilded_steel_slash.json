@@ -29,10 +29,23 @@
   "xlvlib_stack_effects": [
     {
       "trigger": "melee_kill",
-      "effect": "xlcustom:gilded_steel_slash",
-      "duration_seconds": 20,
+      "effects_by_rank": {
+        "0": "xlcustom:gilded_steel_slash_r0",
+        "1": "xlcustom:gilded_steel_slash_r1",
+        "2": "xlcustom:gilded_steel_slash_r2",
+        "3": "xlcustom:gilded_steel_slash_r3",
+        "4": "xlcustom:gilded_steel_slash_r4",
+        "5": "xlcustom:gilded_steel_slash_r5",
+        "6": "xlcustom:gilded_steel_slash_r6",
+        "7": "xlcustom:gilded_steel_slash_r7",
+        "8": "xlcustom:gilded_steel_slash_r8",
+        "9": "xlcustom:gilded_steel_slash_r9",
+        "10": "xlcustom:gilded_steel_slash_r10"
+      },
       "max_stacks": 4,
-      "per_rank": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "duration_seconds": 20,
+      "hidden": false,
+      "legacy_effects": ["xlcustom:gilded_steel_slash"]
     }
   ]
 }

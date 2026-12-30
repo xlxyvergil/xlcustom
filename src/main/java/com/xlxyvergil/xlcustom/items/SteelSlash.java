@@ -1,12 +1,11 @@
 package com.xlxyvergil.xlcustom.items;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
-import com.xlxyvergil.xlcustom.effect.GildedSteelSlashEffect;
+import com.xlxyvergil.xlcustom.registries.RankStackEffects;
 import com.xlxyvergil.xlcustom.registries.XlcustomItems;
+import com.xlxyvergil.xlvlib.effect.StackEffectDefinitions;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
@@ -24,6 +23,7 @@ import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 宿主物品 {@code steel_slash}（三变体：steel_slash / sacrifice_steel / gilded_steel_slash）。
@@ -33,13 +33,15 @@ import java.util.List;
  * （同一武器装有 {@code sacrifice_oppression} 时乘 {@code sacrifice_set.setBonus}）。</p>
  *
  * <p>{@code gilded_steel_slash} 的击杀叠层 Buff 由变体 JSON 的 {@code xlvlib_stack_effects}
- * 经 XLVLib 按 {@code melee_kill} 触发施加，tooltip 从同一份条目读取数值；本类不再手写叠层。</p>
+ * 经 XLVLib 按 {@code melee_kill} 触发施加，tooltip 按当前等级映射到的原生效果读取注册定义数值。</p>
  */
 public class SteelSlash extends WeaponModItem {
 
     private static final String VARIANT_SACRIFICE_STEEL = "sacrifice_steel";
     private static final String VARIANT_GILDED_STEEL_SLASH = "gilded_steel_slash";
     private static final String GILDED_STACK_EFFECT = "xlcustom:gilded_steel_slash";
+    private static final Set<String> STACK_TRIGGERS = Set.of("owner_kill", "melee_kill", "owner_hurt", "melee_hurt",
+            "on_headshot", "on_gun_kill", "on_headshot_kill");
 
     public SteelSlash(Item.Properties properties) {
         super(properties, "steel_slash", "sacrifice_steel", "gilded_steel_slash");
@@ -99,70 +101,47 @@ public class SteelSlash extends WeaponModItem {
 
     /**
      * Renders the gilded kill-stack line from the variant JSON's {@code xlvlib_stack_effects} entry:
-     * per-stack value uses {@code per_rank[rank]} amplifier units, followed by {@code max_stacks} and
-     * {@code duration_seconds}. Missing or malformed data renders the shared invalid line instead of throwing.
+     * resolves the mapped native effect id at this fusion rank, reads its per-layer crit-damage amount
+     * from the content-owned rank registration, and shows {@code max_stacks} and the fixed duration.
+     * Missing, malformed or unmapped data renders the shared invalid line instead of throwing.
      */
     private static void appendStackTooltip(ItemVariantDefinition definition, FusionData fusion,
                                            List<Component> tooltip) {
         JsonObject raw = ItemVariantDatapackSource.findRawJson(definition.id());
-        JsonObject entry = stackEntry(raw, GILDED_STACK_EFFECT);
-        int units = entry == null ? 0 : unitsAt(entry.get("per_rank"), fusion);
-        int maxStacks = entry == null ? 0 : positiveInt(entry.get("max_stacks"));
-        int seconds = entry == null ? 0 : positiveInt(entry.get("duration_seconds"));
-        if (seconds > Integer.MAX_VALUE / 20) seconds = 0;
-        if (units <= 0 || maxStacks <= 0 || seconds <= 0) {
-            tooltip.add(Component.translatable("tooltip.xlcustom.triggered_effect.invalid")
-                    .withStyle(ChatFormatting.RED));
-            return;
-        }
-        double bonus = GildedSteelSlashEffect.DEFAULT_VALUE_PER_LEVEL * units * 100.0D;
-        tooltip.add(Component.translatable("item.xlcustom.gilded_steel_slash.effect_kill",
-                        String.format("%+.0f", bonus),
-                        maxStacks,
-                        seconds)
-                .withStyle(ChatFormatting.WHITE));
-    }
-
-    @Nullable
-    private static JsonObject stackEntry(@Nullable JsonObject raw, String effectId) {
-        if (raw == null || !raw.has("xlvlib_stack_effects") || !raw.get("xlvlib_stack_effects").isJsonArray()) {
-            return null;
-        }
-        for (JsonElement element : raw.getAsJsonArray("xlvlib_stack_effects")) {
-            if (element == null || !element.isJsonObject()) continue;
-            JsonObject candidate = element.getAsJsonObject();
-            JsonElement effect = candidate.get("effect");
-            if (effect != null && effect.isJsonPrimitive() && effect.getAsJsonPrimitive().isString()
-                    && effectId.equals(effect.getAsString())) {
-                return candidate;
-            }
-        }
-        return null;
-    }
-
-    private static int unitsAt(@Nullable JsonElement element, FusionData fusion) {
-        if (element == null || !element.isJsonArray()) return 0;
-        JsonArray array = element.getAsJsonArray();
         int rank = fusion.level();
-        int maxLevel = fusion.maxLevel();
-        if (maxLevel < 0 || rank < 0 || rank > maxLevel || array.size() != (long) maxLevel + 1 || rank >= array.size()) {
-            return 0;
+        try {
+            StackEffectDefinitions.Definition match = null;
+            for (StackEffectDefinitions.Definition candidate
+                    : StackEffectDefinitions.parse(raw, fusion.maxLevel(), STACK_TRIGGERS::contains)) {
+                if (candidate.legacyEffects().contains(GILDED_STACK_EFFECT)
+                        || candidate.effectsByRank().containsValue(GILDED_STACK_EFFECT)) {
+                    match = candidate;
+                    break;
+                }
+            }
+            if (match == null || rank < 0 || rank >= match.effectsByRank().size()) {
+                invalid(tooltip);
+                return;
+            }
+            Double perLayer = RankStackEffects.perLayerValue(match.effectsByRank().get(rank));
+            int seconds = match.durationTicks() / 20;
+            if (perLayer == null || perLayer <= 0 || match.durationTicks() % 20 != 0 || seconds <= 0) {
+                invalid(tooltip);
+                return;
+            }
+            double bonus = perLayer * 100.0D;
+            tooltip.add(Component.translatable("item.xlcustom.gilded_steel_slash.effect_kill",
+                            String.format("%+.0f", bonus),
+                            Integer.toString(match.maxStacks()),
+                            Integer.toString(seconds))
+                    .withStyle(ChatFormatting.WHITE));
+        } catch (IllegalArgumentException ex) {
+            invalid(tooltip);
         }
-        for (JsonElement value : array) if (!validNumber(value)) return 0;
-        double units = array.get(rank).getAsDouble();
-        if (!(units >= 1 && units == Math.floor(units) && units <= 1_000_000)) return 0;
-        return (int) units;
     }
 
-    private static int positiveInt(@Nullable JsonElement element) {
-        if (!validNumber(element)) return 0;
-        double value = element.getAsDouble();
-        if (!(value >= 1 && value == Math.floor(value) && value <= Integer.MAX_VALUE)) return 0;
-        return (int) value;
-    }
-
-    private static boolean validNumber(@Nullable JsonElement value) {
-        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber()
-                && Double.isFinite(value.getAsDouble()) && value.getAsDouble() >= 0;
+    private static void invalid(List<Component> tooltip) {
+        tooltip.add(Component.translatable("tooltip.xlcustom.triggered_effect.invalid")
+                .withStyle(ChatFormatting.RED));
     }
 }
