@@ -1,0 +1,8 @@
+{
+  "members": [
+    {"card": "xlcustom:gladiator_might", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
+    {"card": "xlcustom:gladiator_rush", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
+    {"card": "xlcustom:gladiator_vice", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
+    {"card": "xlverswarframe:gladiator_aegis", "mod": "xlverswarframe", "slots": ["xlverswarframe:equipped"]}
+  ]
+}

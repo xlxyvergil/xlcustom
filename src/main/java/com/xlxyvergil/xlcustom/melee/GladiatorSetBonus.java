@@ -1,51 +1,34 @@
 package com.xlxyvergil.xlcustom.melee;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.xlxyvergil.xlvlib.combo.ComboCritBonusApi;
-import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
-import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
-import com.xlxyvergil.xlvlib.weapon.WeaponMods;
-import com.xlxyvergil.xlvlib.weapon.api.InstalledWeaponMod;
+import com.xlxyvergil.xlvlib.sets.SetEffects;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
-import java.util.HashSet;
-import java.util.Set;
 
 /**
  * XLCustom 自有角斗士套装效果：每件角斗士卡按近战连击倍率提供 +10% 暴击率。
- * 数据来自卡牌 JSON 顶层 {@code xlcustom_set}，通过 XLVLib 通用暴击扩展点即时加算到本次暴击判定。
+ *
+ * <p>套装成员由 XLVLib 管理：本模组只声明套装归属（{@code xlcustom:gladiator}），
+ * {@code data/xlcustom/xlvlib_set_effects/gladiator.json} 列出成员卡与来源槽位
+ * （武器侧 {@code xlvlib:main_hand}、战甲侧 {@code xlverswarframe:equipped}）。
+ * Lib 在数据加载时按 {@code ModList} 过滤未安装模组的成员；暴击事件触发时通过
+ * {@link SetEffects#live} 实时读取件数，本类不再扫描物品 NBT，也不依赖战甲模组存在。</p>
  */
 public final class GladiatorSetBonus {
-    private static final String SET_ID = "gladiator";
+    public static final ResourceLocation SET_ID = new ResourceLocation("xlcustom", "gladiator");
+    private static final double CRIT_CHANCE_PER_PIECE = 0.1D;
 
     private GladiatorSetBonus() { }
 
     public static void register() {
+        SetEffects.registerSet(SET_ID);
         ComboCritBonusApi.register(GladiatorSetBonus::bonus);
     }
 
     static double bonus(ServerPlayer player, int comboMultiplier) {
-        if (comboMultiplier <= 0) return 0.0;
-        double perMultiplier = 0.0;
-        Set<String> counted = new HashSet<>();
-        ItemStack weapon = player.getMainHandItem();
-        for (InstalledWeaponMod installed : WeaponMods.readInstalled(weapon)) {
-            ItemStack card = installed.stack();
-            ResourceLocation variant = WeaponModNbt.readVariantId(card);
-            if (variant == null || !counted.add(variant.toString())) continue;
-            JsonObject raw = ItemVariantDatapackSource.findRawJson(variant);
-            if (raw == null || !raw.has("xlcustom_set") || !raw.get("xlcustom_set").isJsonObject()) continue;
-            JsonObject set = raw.getAsJsonObject("xlcustom_set");
-            JsonElement id = set.get("id");
-            if (id == null || !id.isJsonPrimitive() || !id.getAsJsonPrimitive().isString() || !SET_ID.equals(id.getAsString())) continue;
-            JsonElement valueElement = set.get("crit_chance_per_multiplier");
-            if (valueElement == null || !valueElement.isJsonPrimitive() || !valueElement.getAsJsonPrimitive().isNumber()) continue;
-            double value = valueElement.getAsDouble();
-            if (Double.isFinite(value) && value > 0.0) perMultiplier += value;
-        }
-        double bonus = perMultiplier * comboMultiplier;
+        if (player == null || comboMultiplier <= 0) return 0.0;
+        int pieces = SetEffects.live(player, SET_ID).count();
+        double bonus = pieces * CRIT_CHANCE_PER_PIECE * comboMultiplier;
         return Double.isFinite(bonus) && bonus > 0.0 ? bonus : 0.0;
     }
 }
