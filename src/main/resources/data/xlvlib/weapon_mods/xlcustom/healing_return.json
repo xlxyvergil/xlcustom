@@ -1,0 +1,26 @@
+{
+  "group": "xlcustom/healing_return",
+  "series": "healing_return",
+  "translationKey": "item.xlcustom.healing_return",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/healing_return",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "heal_per_harmful": {
+      "base": 1,
+      "per_rank": 1
+    }
+  }
+}

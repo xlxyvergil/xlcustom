@@ -1,0 +1,9 @@
+{
+  "translationKey": "item.xlcustom.riven.general",
+  "icon": "xlcustom:item/border_rift",
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "group": "xlcustom/berserker_fury",
+  "series": "berserker_fury",
+  "translationKey": "item.xlcustom.berserker_fury",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/berserker_fury",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "kill_attack_speed": {
+      "base": 0.05833,
+      "per_rank": 0.05833
+    }
+  },
+  "xlvlib_stack_effects": [
+    {
+      "trigger": "melee_kill",
+      "effects_by_rank": {
+        "0": "xlcustom:berserker_fury_r0",
+        "1": "xlcustom:berserker_fury_r1",
+        "2": "xlcustom:berserker_fury_r2",
+        "3": "xlcustom:berserker_fury_r3",
+        "4": "xlcustom:berserker_fury_r4",
+        "5": "xlcustom:berserker_fury_r5"
+      },
+      "max_stacks": 2,
+      "duration_seconds": 10,
+      "hidden": false
+    }
+  ]
+}

@@ -3,7 +3,7 @@ package com.xlxyvergil.xlcustom.melee;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.xlxyvergil.xlvlib.combo.ComboCritBonusApi;
-import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
+import com.xlxyvergil.xlvlib.weapon.WeaponModDefinitions;
 import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
 import com.xlxyvergil.xlvlib.weapon.WeaponMods;
 import com.xlxyvergil.xlvlib.weapon.api.InstalledWeaponMod;
@@ -35,7 +35,7 @@ public final class GladiatorSetBonus {
             ItemStack card = installed.stack();
             ResourceLocation variant = WeaponModNbt.readVariantId(card);
             if (variant == null || !counted.add(variant.toString())) continue;
-            JsonObject raw = ItemVariantDatapackSource.findRawJson(variant);
+            JsonObject raw = WeaponModDefinitions.source().rawJson(variant);
             if (raw == null || !raw.has("xlcustom_set") || !raw.get("xlcustom_set").isJsonObject()) continue;
             JsonObject set = raw.getAsJsonObject("xlcustom_set");
             JsonElement id = set.get("id");

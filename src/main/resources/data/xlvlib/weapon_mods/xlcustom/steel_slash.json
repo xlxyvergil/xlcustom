@@ -1,0 +1,34 @@
+{
+  "group": "xlcustom/steel_slash",
+  "series": "steel_slash",
+  "translationKey": "item.xlcustom.steel_slash",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/steel_slash",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/steel_slash/crit_chance",
+      "key": "crit_chance",
+      "attribute": "fusedcritical:crit_chance",
+      "operation": "add_multiplied_base",
+      "base": 0.2,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "blue",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

@@ -1,133 +1,133 @@
 {
   "entries": [
     {
-      "item": "xlcustom:condition_overload",
-      "variant": "xlcustom:condition_overload",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/condition_overload",
       "weight": 2025
     },
     {
-      "item": "xlcustom:oppression_point",
-      "variant": "xlcustom:oppression_point_prime",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/oppression_point_prime",
       "weight": 198
     },
     {
-      "item": "xlcustom:sword_wind",
-      "variant": "xlcustom:sword_wind_prime",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/sword_wind_prime",
       "weight": 198
     },
     {
-      "item": "xlcustom:sacrifice_oppression",
-      "variant": "xlcustom:sacrifice_oppression",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/sacrifice_oppression",
       "weight": 198
     },
     {
-      "item": "xlcustom:steel_slash",
-      "variant": "xlcustom:sacrifice_steel",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/sacrifice_steel",
       "weight": 198
     },
     {
-      "item": "xlcustom:steel_slash",
-      "variant": "xlcustom:gilded_steel_slash",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/gilded_steel_slash",
       "weight": 110
     },
     {
-      "item": "xlcustom:shred",
-      "variant": "xlcustom:shred",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/shred",
       "weight": 2025
     },
     {
-      "item": "xlcustom:spring_loaded_broadhead",
-      "variant": "xlcustom:spring_loaded_broadhead",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/spring_loaded_broadhead",
       "weight": 2025
     },
     {
-      "item": "xlcustom:vigilante_offense",
-      "variant": "xlcustom:vigilante_offense",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/vigilante_offense",
       "weight": 2025
     },
     {
-      "item": "xlcustom:spectral_serration",
-      "variant": "xlcustom:spectral_serration",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/spectral_serration",
       "weight": 2025
     },
     {
-      "item": "xlcustom:primary_acuity",
-      "variant": "xlcustom:primary_acuity",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/primary_acuity",
       "weight": 2025
     },
     {
-      "item": "xlcustom:deft_tempo",
-      "variant": "xlcustom:deft_tempo",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/deft_tempo",
       "weight": 2025
     },
     {
-      "item": "xlcustom:target_acquired",
-      "variant": "xlcustom:target_acquired",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/target_acquired",
       "weight": 2025
     },
     {
-      "item": "xlcustom:weakness_sense",
-      "variant": "xlcustom:weakness_sense",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/weakness_sense",
       "weight": 2025
     },
     {
-      "item": "xlcustom:critical_delay",
-      "variant": "xlcustom:critical_delay",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/critical_delay",
       "weight": 2025
     },
     {
-      "item": "xlcustom:quickening",
-      "variant": "xlcustom:quickening",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/quickening",
       "weight": 2025
     },
     {
-      "item": "xlcustom:berserker_fury",
-      "variant": "xlcustom:berserker_fury",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/berserker_fury",
       "weight": 2025
     },
     {
-      "item": "xlcustom:amalgam_organ_shatter",
-      "variant": "xlcustom:amalgam_organ_shatter",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/amalgam_organ_shatter",
       "weight": 2025
     },
     {
-      "item": "xlcustom:healing_return",
-      "variant": "xlcustom:healing_return",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/healing_return",
       "weight": 2025
     },
     {
-      "item": "xlcustom:drifting_contact",
-      "variant": "xlcustom:drifting_contact",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/drifting_contact",
       "weight": 2025
     },
     {
-      "item": "xlcustom:fury_prime",
-      "variant": "xlcustom:fury_prime",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/fury_prime",
       "weight": 198
     },
     {
-      "item": "xlcustom:martial_fury",
-      "variant": "xlcustom:martial_fury",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/martial_fury",
       "weight": 2025
     },
     {
-      "item": "xlcustom:spoiled_strike",
-      "variant": "xlcustom:spoiled_strike",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/spoiled_strike",
       "weight": 2025
     },
     {
-      "item": "xlcustom:gladiator_vice",
-      "variant": "xlcustom:gladiator_vice",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/gladiator_vice",
       "weight": 2025
     },
     {
-      "item": "xlcustom:corrupt_charge",
-      "variant": "xlcustom:corrupt_charge",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/corrupt_charge",
       "weight": 2025
     },
     {
-      "item": "xlcustom:galvanized_reflex",
-      "variant": "xlcustom:galvanized_reflex",
+      "item": "xlvlib:normal",
+      "variant": "xlvlib:xlcustom/galvanized_reflex",
       "weight": 2025
     }
   ]

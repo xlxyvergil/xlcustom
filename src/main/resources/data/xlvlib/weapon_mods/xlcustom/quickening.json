@@ -1,0 +1,37 @@
+{
+  "group": "xlcustom/quickening",
+  "series": "quickening",
+  "translationKey": "item.xlcustom.quickening",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/quickening",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/quickening/attack_speed",
+      "key": "attack_speed",
+      "attribute": "minecraft:generic.attack_speed",
+      "operation": "add_multiplied_base",
+      "base": 0.1,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_combo": {
+    "extra_combo_chance": 0.05
+  }
+}

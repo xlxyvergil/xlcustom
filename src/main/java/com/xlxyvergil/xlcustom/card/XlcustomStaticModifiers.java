@@ -8,7 +8,7 @@ import com.mojang.logging.LogUtils;
 import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.util.AttributeHelper;
-import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
+import com.xlxyvergil.xlvlib.weapon.WeaponModDefinitions;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModTooltips;
 import net.minecraft.ChatFormatting;
@@ -58,7 +58,7 @@ public final class XlcustomStaticModifiers {
         if (!resolveHints(variantId).valid()) {
             return 0;
         }
-        return StaticAttributeModifiers.emit(StaticAttributeModifiers.require(variantId, fusion), sink);
+        return StaticAttributeModifiers.emit(StaticAttributeModifiers.resolveFromJson(variantId, WeaponModDefinitions.source().rawJson(variantId), fusion), sink);
     }
 
     /**
@@ -70,7 +70,7 @@ public final class XlcustomStaticModifiers {
         if (!resolveHints(variantId).valid()) {
             return 0;
         }
-        StaticAttributeModifiers.Result result = StaticAttributeModifiers.require(variantId, fusion);
+        StaticAttributeModifiers.Result result = StaticAttributeModifiers.resolveFromJson(variantId, WeaponModDefinitions.source().rawJson(variantId), fusion);
         if (!result.isValid()) {
             return 0;
         }
@@ -93,10 +93,11 @@ public final class XlcustomStaticModifiers {
 
     /** 仅 modifier 行 + hints 行（无首尾空行），供混合宿主在动态行之间插值。 */
     public static void appendStaticLines(ResourceLocation variantId, FusionData fusion, List<Component> tooltip) {
-        StaticAttributeModifiers.Result result = StaticAttributeModifiers.require(variantId, fusion);
+        StaticAttributeModifiers.Result result = StaticAttributeModifiers.resolveFromJson(variantId, WeaponModDefinitions.source().rawJson(variantId), fusion);
         Hints hints = resolveHints(variantId);
 
-        if (result.isValid() && hints.valid()) {
+        // 字段省略（ABSENT）按规划等同空数组：合法且无静态属性行，不显示红字。
+        if ((result.isValid() || result.isAbsent()) && hints.valid()) {
             for (StaticAttributeModifiers.Resolved resolved : result.modifiers()) {
                 StaticAttributeModifiers.Declaration declaration = resolved.declaration();
                 StaticAttributeModifiers.Display display = declaration.display();
@@ -142,7 +143,7 @@ public final class XlcustomStaticModifiers {
     }
 
     private static Hints resolveHints(ResourceLocation variantId) {
-        JsonObject raw = ItemVariantDatapackSource.findRawJson(variantId);
+        JsonObject raw = WeaponModDefinitions.source().rawJson(variantId);
         if (raw == null || !raw.has(HINTS_FIELD)) {
             return new Hints(true, true, null);
         }

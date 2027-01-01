@@ -1,0 +1,35 @@
+{
+  "group": "xlcustom/target_acquired",
+  "series": "target_acquired",
+  "translationKey": "item.xlcustom.target_acquired",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/target_acquired",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/target_acquired/headshot_damage",
+      "key": "headshot_damage",
+      "attribute": "xlvlib:bow_headshot_damage",
+      "operation": "add_value",
+      "scaling": "fusion_rank",
+      "base": 0.2,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {}
+}

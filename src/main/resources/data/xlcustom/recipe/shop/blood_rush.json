@@ -1,7 +1,7 @@
 {
   "type": "xlvlib:shop_entry",
-  "item": "xlcustom:blood_rush",
-  "variant": "xlcustom:blood_rush",
+  "item": "xlvlib:normal",
+  "variant": "xlvlib:xlcustom/blood_rush",
   "currency": "minecraft:netherite_scrap",
   "price": 6
 }

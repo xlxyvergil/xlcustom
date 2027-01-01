@@ -1,0 +1,19 @@
+{
+  "group": "xlcustom/condition_overload",
+  "series": "condition_overload",
+  "translationKey": "item.xlcustom.condition_overload",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/condition_overload",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  }
+}

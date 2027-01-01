@@ -1,0 +1,35 @@
+{
+  "group": "xlcustom/true_punishment",
+  "series": "true_punishment",
+  "translationKey": "item.xlcustom.true_punishment",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/true_punishment",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "zenurik",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/true_punishment/combo_duration",
+      "key": "combo_duration",
+      "attribute": "xlvlib:combo_duration",
+      "operation": "add_multiplied_base",
+      "base": -0.125,
+      "scaling": "fusion_rank",
+      "display": {
+        "hidden": true
+      }
+    }
+  ],
+  "xlvlib_combo": {
+    "extra_combo_chance": 0.25
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "group": "xlcustom/fury",
+  "series": "fury",
+  "translationKey": "item.xlcustom.fury",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/fury",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/fury/attack_speed",
+      "key": "attack_speed",
+      "attribute": "minecraft:generic.attack_speed",
+      "operation": "add_multiplied_base",
+      "base": 0.05,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "aqua",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

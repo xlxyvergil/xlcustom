@@ -1,12 +1,11 @@
 package com.xlxyvergil.xlcustom.client;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.xlvlib.registry.LibContent;
-import com.xlxyvergil.xlvlib.riven.RivenData;
-import com.xlxyvergil.xlvlib.variant.plain.ItemVariantStacks;
-import com.xlxyvergil.xlvlib.client.CreativeTabWeaponMods;
 import com.xlxyvergil.xlcustom.Xlcustom;
-import com.xlxyvergil.xlcustom.registries.XlcustomItems;
+import com.xlxyvergil.xlvlib.client.CreativeTabWeaponMods;
+import com.xlxyvergil.xlvlib.registry.LibContent;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModHosts;
+// WeaponModHosts lives in the public weapon API package.
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -20,25 +19,17 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
-import java.util.List;
-
 /**
- * 创造模式物品栏「xl的通用改装」。
- *
- * <p>裂罅样品与未揭秘固定在最前；其余所有武器改装卡由 XLVLib 的
- * {@link CreativeTabWeaponMods} 固定规则按稀有度排序（库内统一顺序）。</p>
+ * 创造模式物品栏「xl的通用改装」：只列出定义路径前缀为 {@code xlcustom/} 的普通改装件，
+ * 宿主统一使用 XLVLib 的 {@code xlvlib:normal} / {@code xlvlib:special} 物品。
+ * 裂罅展示样品、未揭示裂罅及核心材料位于 XLVLib 核心页。
  */
 @EventBusSubscriber(modid = Xlcustom.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class XlcustomCreativeTab {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final java.util.Set<String> WARNED_VARIANTS = java.util.concurrent.ConcurrentHashMap.newKeySet();
-
-    private static volatile boolean SAMPLE_CHECKED;
-
-    /** 展示条目总数（裂罅样品 1 + 未揭秘 1 + 旧宿主固定变体 11 = 13，再加两批单变体新卡）。 */
-    public static final int ENTRY_COUNT = 13 + XlcustomItems.MELEE_CARDS.size() + XlcustomItems.BOW_CARDS.size();
+    public static final int ENTRY_COUNT = 44;
 
     public static final ResourceLocation TAB_ID = ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "melee_tab");
 
@@ -49,12 +40,11 @@ public final class XlcustomCreativeTab {
     }
 
     private static ItemStack iconStack() {
-        Item host = XlcustomItems.STEEL_SLASH.get();
-        ItemStack icon = ItemVariantStacks.of(host, ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "gilded_steel_slash"));
+        ItemStack icon = WeaponModHosts.create(ResourceLocation.tryParse("xlvlib:xlcustom/gilded_steel_slash"));
         if (!icon.isEmpty()) {
             return icon;
         }
-        icon = ItemVariantStacks.of(host, ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "steel_slash"));
+        icon = WeaponModHosts.create(ResourceLocation.tryParse("xlvlib:xlcustom/steel_slash"));
         if (!icon.isEmpty()) {
             return icon;
         }
@@ -76,50 +66,8 @@ public final class XlcustomCreativeTab {
                 .icon(XlcustomCreativeTab::iconStack)
                 .withTabsBefore(CreativeModeTabs.COMBAT)
                 .withTabsAfter(CreativeModeTabs.FOOD_AND_DRINKS)
-                .displayItems((parameters, output) -> {
-                    addRivenSamples(output);
-                    CreativeTabWeaponMods.addSorted(output, XlcustomItems.allItems());
-                })
+                .displayItems((parameters, output) -> CreativeTabWeaponMods.addSorted(output, "xlcustom/",
+                        new Item[]{LibContent.NORMAL.get(), LibContent.SPECIAL.get()}))
                 .build();
     }
-
-    private static void addRivenSamples(CreativeModeTab.Output output) {
-        List<ItemStack> stacks = ItemVariantStacks.build(XlcustomItems.RIVEN.get(), RivenData.SERIES_ID);
-        boolean any = false;
-        for (ItemStack stack : stacks) {
-            if (stack.isEmpty()) {
-                continue;
-            }
-            if (stack.getCount() != 1) {
-                stack.setCount(1);
-            }
-            output.accept(withSampleAffixes(stack));
-            any = true;
-        }
-        if (!any) {
-            warnMissingVariantOnce(RivenData.SERIES_ID);
-            output.accept(XlcustomItems.RIVEN.get());
-        }
-        output.accept(LibContent.RIVEN_UNIDENTIFIED.get());
-    }
-
-    private static ItemStack withSampleAffixes(ItemStack stack) {
-        ItemStack filled = XlcustomRivenCreativeSamples.fill(stack);
-        if (!SAMPLE_CHECKED && !filled.isEmpty()) {
-            SAMPLE_CHECKED = true;
-            RivenData data = RivenData.from(filled);
-            LOGGER.debug("创造页裂罅样品自检：词条数={} 布局={} 负面下标={}",
-                    data == null ? "解析失败" : String.valueOf(data.affixes().size()),
-                    data == null ? "解析失败" : data.layout().id(),
-                    data == null ? "解析失败" : String.valueOf(data.layout().negativeIndex()));
-        }
-        return filled;
-    }
-
-    private static void warnMissingVariantOnce(String variantId) {
-        if (WARNED_VARIANTS.add(variantId)) {
-            LOGGER.warn("创造页跳过变体 {}：本地变体定义里找不到它（检查 data/xlcustom/weapon_mods 是否被打包或数据包删除）", variantId);
-        }
-    }
-
 }

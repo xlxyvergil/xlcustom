@@ -3,7 +3,7 @@ package com.xlxyvergil.xlcustom.items;
 import com.xlxyvergil.xlvlib.compat.maid.MaidCompat;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.api.OwnerHurtContext;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.VariantBehavior;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -29,14 +29,10 @@ import java.util.List;
  * <p>本宿主不声明任何常驻属性，效果全部来自 {@link #onHurt} 钩子：攻击者这一击按
  * 「祭品最大生命 × healthMultiplier」倍乘，然后祭品死亡、受害者周围方块（按配置）被摧毁。</p>
  */
-public class KikakuIchijin extends WeaponModItem {
-
-    public KikakuIchijin(Item.Properties properties) {
-        super(properties, "kikaku_ichijin");
-    }
+public class KikakuIchijin implements VariantBehavior {
 
     @Override
-    protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
+    public void appendTooltip(ItemStack stack, @Nullable Level level,
                                         List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         tooltip.add(Component.literal(""));
 
@@ -47,7 +43,7 @@ public class KikakuIchijin extends WeaponModItem {
     }
 
     @Override
-    protected void onHurt(OwnerHurtContext ctx) {
+    public void onHurt(OwnerHurtContext ctx) {
         LivingEntity victim = ctx.victim();
         if (!(victim.level() instanceof ServerLevel serverLevel)) {
             return;

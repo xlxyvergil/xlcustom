@@ -1,0 +1,55 @@
+{
+  "group": "xlcustom/steel_slash",
+  "series": "steel_slash",
+  "translationKey": "item.xlcustom.gilded_steel_slash",
+  "rarity": "minecraft:epic",
+  "icon": "xlcustom:item/gilded_steel_slash",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/gilded_steel_slash/base_crit_chance",
+      "key": "base_crit_chance",
+      "attribute": "fusedcritical:crit_chance",
+      "operation": "add_multiplied_base",
+      "base": 0.1,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "white",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_stack_effects": [
+    {
+      "trigger": "melee_kill",
+      "effects_by_rank": {
+        "0": "xlcustom:gilded_steel_slash_r0",
+        "1": "xlcustom:gilded_steel_slash_r1",
+        "2": "xlcustom:gilded_steel_slash_r2",
+        "3": "xlcustom:gilded_steel_slash_r3",
+        "4": "xlcustom:gilded_steel_slash_r4",
+        "5": "xlcustom:gilded_steel_slash_r5",
+        "6": "xlcustom:gilded_steel_slash_r6",
+        "7": "xlcustom:gilded_steel_slash_r7",
+        "8": "xlcustom:gilded_steel_slash_r8",
+        "9": "xlcustom:gilded_steel_slash_r9",
+        "10": "xlcustom:gilded_steel_slash_r10"
+      },
+      "max_stacks": 4,
+      "duration_seconds": 20,
+      "hidden": false
+    }
+  ]
+}

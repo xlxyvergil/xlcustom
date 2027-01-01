@@ -1,0 +1,35 @@
+{
+  "group": "xlcustom/vigilante_offense",
+  "series": "vigilante_offense",
+  "translationKey": "item.xlcustom.vigilante_offense",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/vigilante_offense",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/vigilante_offense/pierce",
+      "key": "pierce",
+      "attribute": "xlvlib:bow_pierce",
+      "operation": "add_value",
+      "scaling": "fusion_rank",
+      "base": 0.5,
+      "display": {
+        "color": "gold",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {}
+}
