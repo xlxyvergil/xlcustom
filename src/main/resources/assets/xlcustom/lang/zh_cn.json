@@ -1,4 +1,5 @@
 {
+  "gui.xlcustom.set.gladiator": "角斗士组合",
   "effect.xlcustom.bow_deft_tempo": "弓·灵快节拍",
   "effect.xlcustom.bow_deft_tempo.description": "生效期间每级使移动速度提高 5%。",
   "item.xlcustom.condition_overload": "§6异况超量",

@@ -1,4 +1,5 @@
 {
+  "translationKey": "gui.xlcustom.set.gladiator",
   "members": [
     {"card": "xlcustom:gladiator_might", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
     {"card": "xlcustom:gladiator_rush", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},

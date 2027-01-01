@@ -1,4 +1,5 @@
 {
+  "gui.xlcustom.set.gladiator": "Gladiator set",
   "effect.xlcustom.bow_deft_tempo": "Bow Deft Tempo",
   "effect.xlcustom.bow_deft_tempo.description": "Increases movement speed by 5% per level while active.",
   "item.xlcustom.condition_overload": "§6Condition Overload",
