@@ -6,10 +6,11 @@ import javax.annotation.Nullable;
 import com.xlxyvergil.xlvlib.card.DynamicCardValues;
 import com.xlxyvergil.xlvlib.effect.TriggeredEffects;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
+import com.xlxyvergil.xlvlib.weapon.WeaponModDefinitions;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.VariantBehavior;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
@@ -20,9 +21,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-public final class BowCardItem extends WeaponModItem {
+public final class BowCardItem implements VariantBehavior {
     private final String id;
-    public BowCardItem(Item.Properties properties, String id) { super(properties, id); this.id = id; }
+    public BowCardItem(String id) { this.id = id; }
     private static String fmt(double value) { return BigDecimal.valueOf(value).setScale(1, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString(); }
     private static ChatFormatting rarityColor(String rarityId) {
         String path = rarityId == null ? "" : (rarityId.indexOf(':') >= 0 ? rarityId.substring(rarityId.indexOf(':') + 1) : rarityId);
@@ -47,15 +48,15 @@ public final class BowCardItem extends WeaponModItem {
      * separate JSON {@code xlvlib_dynamic_values} block and are interpreted by the bow callbacks.
      */
     @Override
-    protected void collectModifiers(ItemStack self, ItemVariantDefinition def, WeaponModProfile profile,
+    public void collectModifiers(ItemStack self, ItemVariantDefinition def, WeaponModProfile profile,
                                     ModifierContext ctx, ModifierSink sink) {
         XlcustomStaticModifiers.emit(def.id(), FusionData.from(self), sink);
     }
-    @Override protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
+    @Override public void appendTooltip(ItemStack stack, @Nullable Level level,
             List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         FusionData fusion = FusionData.from(stack);
         ChatFormatting statColor = rarityColor(definition.rarityId().toString());
-        DynamicCardValues.Result dyn = DynamicCardValues.resolve(definition.id());
+        DynamicCardValues.Result dyn = DynamicCardValues.resolveFromJson(definition.id(), WeaponModDefinitions.source().rawJson(definition.id()));
         tooltip.add(Component.literal(""));
         // Static attribute rows use XLVLib's attribute-modifier display path (attribute name + JSON display metadata);
         // only non-attribute dynamic lines use card-specific templates below.

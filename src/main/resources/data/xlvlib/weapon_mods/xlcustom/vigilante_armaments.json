@@ -1,0 +1,26 @@
+{
+  "group": "xlcustom/vigilante_armaments",
+  "series": "vigilante_armaments",
+  "translationKey": "item.xlcustom.vigilante_armaments",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/vigilante_armaments",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "extra_arrows": {
+      "base": 0.2,
+      "per_rank": 0.2
+    }
+  }
+}

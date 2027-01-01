@@ -1,0 +1,38 @@
+{
+  "group": "xlcustom/gladiator_might",
+  "series": "gladiator_might",
+  "translationKey": "item.xlcustom.gladiator_might",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/gladiator_might",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/gladiator_might/crit_damage",
+      "key": "crit_damage",
+      "attribute": "fusedcritical:crit_damage",
+      "operation": "add_multiplied_base",
+      "base": 0.1,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "aqua",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlcustom_set": {
+    "id": "gladiator",
+    "crit_chance_per_multiplier": 0.1
+  }
+}

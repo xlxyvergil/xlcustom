@@ -1,0 +1,40 @@
+{
+  "group": "xlcustom/semi_rifle_cannonade",
+  "series": "semi_rifle_cannonade",
+  "translationKey": "item.xlcustom.semi_rifle_cannonade",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/semi_rifle_cannonade",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/semi_rifle_cannonade/pierce",
+      "key": "pierce",
+      "attribute": "xlvlib:bow_pierce",
+      "operation": "add_value",
+      "scaling": "fusion_rank",
+      "base": 0.5,
+      "display": {
+        "color": "aqua",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {
+    "damage_bonus": {
+      "base": 0.8,
+      "per_rank": 0.8
+    }
+  }
+}

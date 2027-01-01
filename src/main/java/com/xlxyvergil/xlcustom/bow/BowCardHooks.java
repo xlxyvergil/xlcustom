@@ -10,6 +10,7 @@ import com.xlxyvergil.xlvlib.effect.TriggeredEffects;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantNbt;
 import com.xlxyvergil.xlvlib.weapon.WeaponMods;
+import com.xlxyvergil.xlvlib.weapon.WeaponModDefinitions;
 import com.xlxyvergil.xlvlib.weapon.api.InstalledWeaponMod;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -32,6 +33,12 @@ public final class BowCardHooks {
     /** Registered custom effect used by deft_tempo's triggered definition. */
     public static final String BOW_DEFT_TEMPO_EFFECT = "xlcustom:bow_deft_tempo";
 
+    private static final java.util.Set<String> BOW_CARD_IDS = java.util.Set.of(
+            "vigilante_fervor", "shred", "speed_trigger", "feathered_arrows", "spring_loaded_broadhead",
+            "vigilante_armaments", "vigilante_offense", "semi_rifle_cannonade", "spectral_serration",
+            "primary_acuity", "rifle_elementalist", "deft_tempo", "target_acquired", "weakness_sense",
+            "critical_delay");
+
     private BowCardHooks() { }
 
     public static void register() {
@@ -50,12 +57,12 @@ public final class BowCardHooks {
         boolean broadhead = false, found = false;
         for (InstalledWeaponMod installed : WeaponMods.readInstalled(weapon)) {
             ItemStack card = installed.stack();
-            if (!(card.getItem() instanceof BowCardItem)) continue;
             ResourceLocation id = ItemVariantNbt.readVariantId(card);
-            if (id == null || !id.getNamespace().equals("xlcustom")) continue;
+            if (id == null || !id.getNamespace().equals("xlvlib") || !id.getPath().startsWith("xlcustom/")) continue;
+            if (!BOW_CARD_IDS.contains(id.getPath().substring("xlcustom/".length()))) continue;
             found = true;
             FusionData fusion = FusionData.from(card);
-            DynamicCardValues.Result values = DynamicCardValues.resolve(id);
+            DynamicCardValues.Result values = DynamicCardValues.resolveFromJson(id, WeaponModDefinitions.source().rawJson(id));
             damage += values.value("damage_bonus", fusion, 0.0D);
             extra += values.value("extra_arrows", fusion, 0.0D);
             crit += values.value("primary_crit_bonus", fusion, 0.0D);

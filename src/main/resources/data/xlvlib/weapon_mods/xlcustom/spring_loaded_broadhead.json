@@ -1,0 +1,29 @@
+{
+  "group": "xlcustom/spring_loaded_broadhead",
+  "series": "spring_loaded_broadhead",
+  "translationKey": "item.xlcustom.spring_loaded_broadhead",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/spring_loaded_broadhead",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [],
+  "xlvlib_dynamic_values": {
+    "broadhead_distance": {
+      "base": 90,
+      "per_rank": -12
+    },
+    "broadhead_multiplier": {
+      "base": 1.8
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "xlvlib:shop_entry",
-  "item": "xlcustom:dismemberment",
-  "variant": "xlcustom:dismemberment",
+  "item": "xlvlib:normal",
+  "variant": "xlvlib:xlcustom/dismemberment",
   "currency": "minecraft:netherite_scrap",
   "price": 6
 }

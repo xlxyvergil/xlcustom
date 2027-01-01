@@ -1,7 +1,7 @@
 {
   "type": "xlvlib:shop_entry",
-  "item": "xlcustom:body_count",
-  "variant": "xlcustom:body_count",
+  "item": "xlvlib:normal",
+  "variant": "xlvlib:xlcustom/body_count",
   "currency": "minecraft:netherite_scrap",
   "price": 6
 }

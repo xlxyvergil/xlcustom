@@ -1,0 +1,38 @@
+{
+  "group": "xlcustom/gladiator_rush",
+  "series": "gladiator_rush",
+  "translationKey": "item.xlcustom.gladiator_rush",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/gladiator_rush",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/gladiator_rush/combo_duration",
+      "key": "combo_duration",
+      "attribute": "xlvlib:combo_duration",
+      "operation": "add_value",
+      "base": 1,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "blue",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ],
+  "xlcustom_set": {
+    "id": "gladiator",
+    "crit_chance_per_multiplier": 0.1
+  }
+}

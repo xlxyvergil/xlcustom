@@ -1,0 +1,38 @@
+{
+  "group": "xlcustom/gladiator_vice",
+  "series": "gladiator_vice",
+  "translationKey": "item.xlcustom.gladiator_vice",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/gladiator_vice",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/gladiator_vice/attack_speed",
+      "key": "attack_speed",
+      "attribute": "minecraft:generic.attack_speed",
+      "operation": "add_multiplied_base",
+      "base": 0.05,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlcustom_set": {
+    "id": "gladiator",
+    "crit_chance_per_multiplier": 0.1
+  }
+}

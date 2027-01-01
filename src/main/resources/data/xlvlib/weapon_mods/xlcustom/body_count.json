@@ -1,0 +1,34 @@
+{
+  "group": "xlcustom/body_count",
+  "series": "body_count",
+  "translationKey": "item.xlcustom.body_count",
+  "rarity": "minecraft:common",
+  "icon": "xlcustom:item/body_count",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/body_count/combo_duration",
+      "key": "combo_duration",
+      "attribute": "xlvlib:combo_duration",
+      "operation": "add_value",
+      "base": 2,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "blue",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "type": "xlvlib:shop_entry",
-  "item": "xlcustom:gladiator_might",
-  "variant": "xlcustom:gladiator_might",
+  "item": "xlvlib:normal",
+  "variant": "xlvlib:xlcustom/gladiator_might",
   "currency": "minecraft:netherite_scrap",
   "price": 6
 }

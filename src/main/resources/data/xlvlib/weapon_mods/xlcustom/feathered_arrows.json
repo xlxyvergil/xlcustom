@@ -1,0 +1,40 @@
+{
+  "group": "xlcustom/feathered_arrows",
+  "series": "feathered_arrows",
+  "translationKey": "item.xlcustom.feathered_arrows",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlcustom:item/feathered_arrows",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:bow"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/feathered_arrows/projectile_speed",
+      "key": "projectile_speed",
+      "attribute": "xlvlib:bow_projectile_speed",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.3,
+      "display": {
+        "color": "aqua",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ],
+  "xlvlib_dynamic_values": {
+    "damage_bonus": {
+      "base": -0.1,
+      "per_rank": -0.1
+    }
+  }
+}

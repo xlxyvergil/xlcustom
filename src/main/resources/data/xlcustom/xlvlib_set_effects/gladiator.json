@@ -1,9 +1,33 @@
 {
   "translationKey": "gui.xlcustom.set.gladiator",
   "members": [
-    {"card": "xlcustom:gladiator_might", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
-    {"card": "xlcustom:gladiator_rush", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
-    {"card": "xlcustom:gladiator_vice", "mod": "xlcustom", "slots": ["xlvlib:main_hand"]},
-    {"card": "xlverswarframe:gladiator_aegis", "mod": "xlverswarframe", "slots": ["xlverswarframe:equipped"]}
+    {
+      "card": "xlvlib:xlcustom/gladiator_might",
+      "mod": "xlvlib",
+      "slots": [
+        "xlvlib:main_hand"
+      ]
+    },
+    {
+      "card": "xlvlib:xlcustom/gladiator_rush",
+      "mod": "xlvlib",
+      "slots": [
+        "xlvlib:main_hand"
+      ]
+    },
+    {
+      "card": "xlvlib:xlcustom/gladiator_vice",
+      "mod": "xlvlib",
+      "slots": [
+        "xlvlib:main_hand"
+      ]
+    },
+    {
+      "card": "xlverswarframe:gladiator_aegis",
+      "mod": "xlverswarframe",
+      "slots": [
+        "xlverswarframe:equipped"
+      ]
+    }
   ]
 }

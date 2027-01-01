@@ -1,0 +1,34 @@
+{
+  "group": "xlcustom/martial_fury",
+  "series": "martial_fury",
+  "translationKey": "item.xlcustom.martial_fury",
+  "rarity": "minecraft:rare",
+  "icon": "xlcustom:item/martial_fury",
+  "slotGroup": "xlvlib:normal",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  },
+  "weapon_types": {
+    "kinds": [
+      "xlvlib:melee"
+    ]
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlvlib:xlcustom/martial_fury/attack_speed",
+      "key": "attack_speed",
+      "attribute": "minecraft:generic.attack_speed",
+      "operation": "add_multiplied_base",
+      "base": 0.05,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "group": "xlcustom/kikaku_ichijin",
+  "series": "kikaku_ichijin",
+  "translationKey": "item.xlcustom.kikaku_ichijin",
+  "rarity": "xlvlib:rift_legacy",
+  "icon": "xlcustom:item/kikaku_ichijin",
+  "slotGroup": "xlvlib:special",
+  "maxLevel": 0,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 14,
+    "capacityPerLevel": 0
+  }
+}

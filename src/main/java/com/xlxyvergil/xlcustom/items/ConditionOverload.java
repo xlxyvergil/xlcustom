@@ -5,7 +5,7 @@ import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
 import com.xlxyvergil.xlvlib.weapon.api.OwnerHurtContext;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.VariantBehavior;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import net.minecraft.ChatFormatting;
@@ -27,14 +27,10 @@ import java.util.List;
  * <p>无安装常驻属性——伤害乘算发生在 {@code LivingHurtEvent} 里
  * （目标每有一种 HARMFUL 效果就乘 {@code 1 + n * perHarmful}）。</p>
  */
-public class ConditionOverload extends WeaponModItem {
-
-    public ConditionOverload(Item.Properties properties) {
-        super(properties, "condition_overload");
-    }
+public class ConditionOverload implements VariantBehavior {
 
     @Override
-    protected void onHurt(OwnerHurtContext ctx) {
+    public void onHurt(OwnerHurtContext ctx) {
         if (!(ctx.attacker() instanceof Player)) {
             return;
         }
@@ -51,7 +47,7 @@ public class ConditionOverload extends WeaponModItem {
     }
 
     @Override
-    protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
+    public void appendTooltip(ItemStack stack, @Nullable Level level,
                                          List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         double perHarmful = FusionData.from(stack).getActualValue(XlcustomConfig.CONDITION_OVERLOAD_PER_HARMFUL.get()) * 100;
 

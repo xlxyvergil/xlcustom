@@ -4,15 +4,15 @@ import com.google.gson.JsonObject;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.registries.RankStackEffects;
-import com.xlxyvergil.xlcustom.registries.XlcustomItems;
+import com.xlxyvergil.xlcustom.card.XlcustomBehaviors;
 import com.xlxyvergil.xlvlib.effect.StackEffectDefinitions;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
-import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
+import com.xlxyvergil.xlvlib.weapon.WeaponModDefinitions;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.WeaponModNbt;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.VariantBehavior;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -35,7 +35,7 @@ import java.util.Set;
  * <p>{@code gilded_steel_slash} 的击杀叠层 Buff 由变体 JSON 的 {@code xlvlib_stack_effects}
  * 经 XLVLib 按 {@code melee_kill} 触发施加，tooltip 按当前等级映射到的原生效果读取注册定义数值。</p>
  */
-public class SteelSlash extends WeaponModItem {
+public class SteelSlash implements VariantBehavior {
 
     private static final String VARIANT_SACRIFICE_STEEL = "sacrifice_steel";
     private static final String VARIANT_GILDED_STEEL_SLASH = "gilded_steel_slash";
@@ -43,20 +43,8 @@ public class SteelSlash extends WeaponModItem {
     private static final Set<String> STACK_TRIGGERS = Set.of("owner_kill", "melee_kill", "owner_hurt", "melee_hurt",
             "on_headshot", "on_gun_kill", "on_headshot_kill");
 
-    public SteelSlash(Item.Properties properties) {
-        super(properties, "steel_slash", "sacrifice_steel", "gilded_steel_slash");
-    }
-
-    public static boolean isSacrificeSteel(@Nullable ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !(stack.getItem() instanceof SteelSlash)) {
-            return false;
-        }
-        net.minecraft.resources.ResourceLocation id = WeaponModNbt.readVariantId(stack);
-        return id != null && VARIANT_SACRIFICE_STEEL.equals(id.getPath());
-    }
-
     private static boolean hasSacrificeOppression(ModifierContext ctx) {
-        return ctx.has(XlcustomItems.SACRIFICE_OPPRESSION.get());
+        return XlcustomBehaviors.installed(ctx, "sacrifice_oppression");
     }
 
     private static double setBonusMultiplier() {
@@ -64,9 +52,9 @@ public class SteelSlash extends WeaponModItem {
     }
 
     @Override
-    protected void collectModifiers(ItemStack stack, ItemVariantDefinition definition, WeaponModProfile profile,
+    public void collectModifiers(ItemStack stack, ItemVariantDefinition definition, WeaponModProfile profile,
                                     ModifierContext ctx, ModifierSink sink) {
-        String variantId = profile.variantId();
+        String variantId = XlcustomBehaviors.barePath(profile.variantId());
         if (VARIANT_SACRIFICE_STEEL.equals(variantId)) {
             double multiplier = hasSacrificeOppression(ctx) ? setBonusMultiplier() : 1.0D;
             XlcustomStaticModifiers.emitScaled(definition.id(), FusionData.from(stack), sink, multiplier);
@@ -76,9 +64,9 @@ public class SteelSlash extends WeaponModItem {
     }
 
     @Override
-    protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
+    public void appendTooltip(ItemStack stack, @Nullable Level level,
                                          List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
-        String variantId = definition.id().getPath();
+        String variantId = XlcustomBehaviors.barePath(definition.id());
         FusionData fusion = FusionData.from(stack);
 
         tooltip.add(Component.literal(""));
@@ -107,7 +95,7 @@ public class SteelSlash extends WeaponModItem {
      */
     private static void appendStackTooltip(ItemVariantDefinition definition, FusionData fusion,
                                            List<Component> tooltip) {
-        JsonObject raw = ItemVariantDatapackSource.findRawJson(definition.id());
+        JsonObject raw = WeaponModDefinitions.source().rawJson(definition.id());
         int rank = fusion.level();
         try {
             StackEffectDefinitions.Definition match = null;

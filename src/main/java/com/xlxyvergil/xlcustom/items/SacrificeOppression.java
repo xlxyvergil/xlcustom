@@ -4,11 +4,11 @@ import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierContext;
 import com.xlxyvergil.xlvlib.weapon.api.ModifierSink;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModItem;
+import com.xlxyvergil.xlvlib.weapon.api.VariantBehavior;
 import com.xlxyvergil.xlvlib.weapon.api.WeaponModProfile;
 import com.xlxyvergil.xlcustom.card.XlcustomStaticModifiers;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
-import com.xlxyvergil.xlcustom.registries.XlcustomItems;
+import com.xlxyvergil.xlcustom.card.XlcustomBehaviors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -26,14 +26,10 @@ import java.util.List;
  * （key {@code melee_damage}、base 0.1、fusion_rank 缩放）；本类只负责套装运行时缩放：
  * 同一武器装有 {@code sacrifice_steel} 时把静态 amount 乘 {@code sacrifice_set.setBonus}。</p>
  */
-public class SacrificeOppression extends WeaponModItem {
-
-    public SacrificeOppression(Item.Properties properties) {
-        super(properties, "sacrifice_oppression");
-    }
+public class SacrificeOppression implements VariantBehavior {
 
     private static boolean hasSacrificeSteel(ModifierContext ctx) {
-        return ctx.has(XlcustomItems.STEEL_SLASH.get(), "sacrifice_steel");
+        return XlcustomBehaviors.installed(ctx, "sacrifice_steel");
     }
 
     private static double setBonusMultiplier() {
@@ -41,14 +37,14 @@ public class SacrificeOppression extends WeaponModItem {
     }
 
     @Override
-    protected void collectModifiers(ItemStack stack, ItemVariantDefinition definition, WeaponModProfile profile,
+    public void collectModifiers(ItemStack stack, ItemVariantDefinition definition, WeaponModProfile profile,
                                     ModifierContext ctx, ModifierSink sink) {
         double multiplier = hasSacrificeSteel(ctx) ? setBonusMultiplier() : 1.0D;
         XlcustomStaticModifiers.emitScaled(definition.id(), FusionData.from(stack), sink, multiplier);
     }
 
     @Override
-    protected void appendVariantTooltip(ItemStack stack, @Nullable Level level,
+    public void appendTooltip(ItemStack stack, @Nullable Level level,
                                         List<Component> tooltip, TooltipFlag flag, ItemVariantDefinition definition) {
         FusionData fusion = FusionData.from(stack);
         tooltip.add(Component.literal(""));
