@@ -32,7 +32,6 @@
   "message.xlcustom.kikaku_ichijin.sacrifice": "%s: %s, this is a necessary sacrifice, you understand, right?",
   "message.xlcustom.kikaku_ichijin.sacrificed": "You were sacrificed by %s",
   "message.xlcustom.kikaku_ichijin.self_sacrifice": "%s: Stella",
-  "tooltip.xlcustom.card_data_invalid": "Invalid attribute data; this card's attribute bonuses are disabled.",
   "item.xlcustom.vigilante_fervor": "§bVigilante Fervor",
   "item.xlcustom.shred": "§6Shred",
   "item.xlcustom.speed_trigger": "§bSpeed Draw",
