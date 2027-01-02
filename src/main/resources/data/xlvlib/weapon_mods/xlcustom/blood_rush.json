@@ -17,7 +17,10 @@
     ]
   },
   "xlvlib_attribute_modifiers": [],
-  "xlvlib_combo": {
-    "crit_chance_per_multiplier": 0.04
+  "xlvlib_dynamic_values": {
+    "crit_chance_per_multiplier": {
+      "base": 0.04,
+      "per_rank": 0.04
+    }
   }
 }

@@ -3,6 +3,7 @@ package com.xlxyvergil.xlcustom;
 import com.xlxyvergil.xlcustom.card.XlcustomBehaviors;
 import com.xlxyvergil.xlcustom.config.XlcustomConfig;
 import com.xlxyvergil.xlcustom.items.MeleeEquipmentAdapter;
+import com.xlxyvergil.xlcustom.melee.ComboCardBonus;
 import com.xlxyvergil.xlcustom.melee.GladiatorSetBonus;
 import com.xlxyvergil.xlcustom.registries.XlcustomEffects;
 import com.xlxyvergil.xlvlib.modding.ModdingMetadataResolver;
@@ -27,6 +28,7 @@ public class Xlcustom {
         XlcustomConfig.register(modContainer);
         com.xlxyvergil.xlcustom.bow.BowCardHooks.register();
         GladiatorSetBonus.register();
+        ComboCardBonus.register();
 
         // 卡牌定义必须携带 xlvlib_modding 元数据
         ModdingMetadataResolver.requireMetadataFor(MODID);

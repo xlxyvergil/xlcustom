@@ -31,7 +31,10 @@
       }
     }
   ],
-  "xlvlib_combo": {
-    "extra_combo_chance": 0.05
+  "xlvlib_dynamic_values": {
+    "extra_combo_chance": {
+      "base": 0.05,
+      "per_rank": 0.05
+    }
   }
 }
