@@ -32,7 +32,7 @@ public final class XlcustomCreativeTab {
 
     public static final int ENTRY_COUNT = 44;
 
-    public static final ResourceLocation TAB_ID = ResourceLocation.fromNamespaceAndPath(Xlcustom.MODID, "melee_tab");
+    public static final ResourceLocation TAB_ID = LibCreativeTabs.pageId(Xlcustom.MODID, "melee_tab");
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY =
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, TAB_ID);
