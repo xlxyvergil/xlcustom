@@ -38,6 +38,9 @@ public class Xlcustom {
         // 标签扩展：读 tag xlcustom:melee_weapons → WeaponKind.melee()
         EquipmentAdapters.register(new MeleeEquipmentAdapter());
 
+        // 创造页：页的注册、页内排序与页间相邻均由 XLVLib 的 LibCreativeTabs 统一接管
+        com.xlxyvergil.xlcustom.client.XlcustomCreativeTab.register();
+
         // XLCustom 自有状态效果（镀层斩铁等）
         XlcustomEffects.EFFECTS.register(context.getModEventBus());
         // 通用设置阶段绑定属性修饰符模板：先于首次药水效果施加（弓爆头等数据触发直接使用 lib 施加）
