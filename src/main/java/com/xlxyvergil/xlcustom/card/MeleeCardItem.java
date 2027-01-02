@@ -1,6 +1,5 @@
 package com.xlxyvergil.xlcustom.card;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.xlxyvergil.xlcustom.registries.RankStackEffects;
@@ -45,12 +44,9 @@ public final class MeleeCardItem implements VariantBehavior {
     }
     private static double field(JsonObject o, String key) { return o == null ? 0 : number(o.get(key)); }
     private static double rankValue(JsonObject o, String key, FusionData fusion) {
-        if (o == null || !o.has(key) || !o.get(key).isJsonArray()) return 0;
-        JsonArray a = o.getAsJsonArray(key);
         int rank = fusion.level();
-        if (rank < 0 || rank > fusion.maxLevel() || a.size() != fusion.maxLevel() + 1) return 0;
-        for (JsonElement e : a) if (!e.isJsonPrimitive() || !e.getAsJsonPrimitive().isNumber() || !Double.isFinite(e.getAsDouble()) || e.getAsDouble() < 0) return 0;
-        return number(a.get(rank));
+        if (rank < 0 || rank > fusion.maxLevel()) return 0;
+        return field(o, key) * (rank + 1);
     }
     private static void appendStackLine(List<Component> out, String key, JsonObject raw, FusionData fusion,
                                         String familyEffectId, boolean percent) {
