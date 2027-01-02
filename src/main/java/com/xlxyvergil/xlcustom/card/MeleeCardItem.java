@@ -43,11 +43,6 @@ public final class MeleeCardItem implements VariantBehavior {
         return o != null && o.has(key) && o.get(key).isJsonObject() ? o.getAsJsonObject(key) : null;
     }
     private static double field(JsonObject o, String key) { return o == null ? 0 : number(o.get(key)); }
-    private static double rankValue(JsonObject o, String key, FusionData fusion) {
-        int rank = fusion.level();
-        if (rank < 0 || rank > fusion.maxLevel()) return 0;
-        return field(o, key) * (rank + 1);
-    }
     private static void appendStackLine(List<Component> out, String key, JsonObject raw, FusionData fusion,
                                         String familyEffectId, boolean percent) {
         int rank = fusion.level();
@@ -98,13 +93,12 @@ public final class MeleeCardItem implements VariantBehavior {
     @Override public void appendTooltip(ItemStack stack, @Nullable Level level, List<Component> out, TooltipFlag flag, ItemVariantDefinition def) {
         FusionData fusion = FusionData.from(stack);
         JsonObject raw = WeaponModDefinitions.source().rawJson(def.id());
-        JsonObject combo = object(raw, "xlvlib_combo");
         DynamicCardValues.Result dynamic = DynamicCardValues.resolveFromJson(def.id(), raw);
         out.add(Component.literal(""));
         XlcustomStaticModifiers.appendStaticLines(def.id(), fusion, out);
         switch (id) {
-            case "quickening", "true_punishment" -> line(out, "extra_combo", fmt(field(combo, "extra_combo_chance") * (fusion.level() + 1) * 100));
-            case "blood_rush" -> line(out, "combo_crit", fmt(rankValue(combo, "crit_chance_per_multiplier", fusion) * 100));
+            case "quickening", "true_punishment" -> line(out, "extra_combo", fmt(dynamic.value("extra_combo_chance", fusion, 0) * 100));
+            case "blood_rush" -> line(out, "combo_crit", fmt(dynamic.value("crit_chance_per_multiplier", fusion, 0) * 100));
             case "galvanized_reflex" -> appendStackLine(out, "kill_combo", raw, fusion, "xlcustom:galvanized_reflex", false);
             case "berserker_fury" -> appendStackLine(out, "kill_speed", raw, fusion, "xlcustom:berserker_fury", true);
             case "healing_return" -> line(out, "heal", fmt(dynamic.value("heal_per_harmful", fusion, 0)));
