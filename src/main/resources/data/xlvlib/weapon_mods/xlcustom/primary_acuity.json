@@ -23,7 +23,7 @@
       "attribute": "xlvlib:bow_headshot_damage",
       "operation": "add_value",
       "scaling": "fusion_rank",
-      "base": 0.636,
+      "base": 0.64,
       "display": {
         "color": "gold",
         "scale": 100,
@@ -33,8 +33,8 @@
   ],
   "xlvlib_dynamic_values": {
     "primary_crit_bonus": {
-      "base": 0.636,
-      "per_rank": 0.636
+      "base": 0.64,
+      "per_rank": 0.64
     }
   }
 }

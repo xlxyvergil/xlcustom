@@ -19,8 +19,8 @@
   "xlvlib_attribute_modifiers": [],
   "xlvlib_dynamic_values": {
     "kill_attack_speed": {
-      "base": 0.05833,
-      "per_rank": 0.05833
+      "base": 0.06,
+      "per_rank": 0.06
     }
   },
   "xlvlib_stack_effects": [
