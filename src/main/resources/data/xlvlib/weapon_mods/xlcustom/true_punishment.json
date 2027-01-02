@@ -22,7 +22,7 @@
       "key": "combo_duration",
       "attribute": "xlvlib:combo_duration",
       "operation": "add_multiplied_base",
-      "base": -0.125,
+      "base": -0.13,
       "scaling": "fusion_rank",
       "display": {
         "hidden": true
